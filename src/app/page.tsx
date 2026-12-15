@@ -4,10 +4,20 @@ import VistaGafas from "./vista-gafas";
 import Animaciones from "./animaciones";
 import PuntosSecciones from "./puntos-secciones";
 import LineaVision from "./linea-vision";
-import { DibujoGafasTexto, DibujoIA, DibujoVoz } from "./dibujos";
+import CelularNotificaciones from "./celular-notificaciones";
+import {
+  DibujoGafasTexto,
+  DibujoIA,
+  DibujoVoz,
+  IconoDiana,
+  IconoMano,
+  IconoReloj,
+} from "./dibujos";
 
 // Un dibujo por cada paso de "Cómo funciona", en el mismo orden.
 const dibujosPasos = [DibujoVoz, DibujoIA, DibujoGafasTexto];
+// Un ícono por cada beneficio de "Por qué usarlo", en el mismo orden.
+const iconosBeneficios = [IconoDiana, IconoMano, IconoReloj];
 
 // Las secciones de la página, en orden. Los puntitos del lado salen de esta lista.
 const secciones = [
@@ -132,10 +142,48 @@ export default function Home() {
 
         {/* El problema */}
         <Seccion id="problema">
-          <div className="rounded-3xl border border-border bg-card/70 p-8 md:p-14" {...aparecer(0)}>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">El problema</p>
-            <h2 className="mb-4 text-3xl font-bold md:text-5xl">{producto.problema.titulo}</h2>
-            <p className="max-w-3xl text-lg text-muted md:text-xl">{producto.problema.texto}</p>
+          <div className="grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
+            <div className="rounded-3xl border border-border bg-card/70 p-8 md:p-12" {...aparecer(0)}>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">El problema</p>
+              <h2 className="mb-4 text-3xl font-bold md:text-5xl">{producto.problema.titulo}</h2>
+              <p className="max-w-3xl text-lg text-muted md:text-xl">{producto.problema.texto}</p>
+            </div>
+
+            <div className="flex flex-col items-center gap-8">
+              {/* Celular al que le llegan notificaciones */}
+              <div {...aparecer(1)}>
+                <CelularNotificaciones notificaciones={producto.problema.notificaciones} />
+              </div>
+
+              {/* Comparación: 4 pasos sin Even contra 1 paso con Even */}
+              <div className="flex w-full flex-col gap-4">
+                <div {...aparecer(2)}>
+                  <p className="mb-2 text-sm font-semibold text-muted">
+                    Sin Even · {producto.problema.sinEven.length} pasos
+                  </p>
+                  <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm">
+                    {producto.problema.sinEven.map((paso, i) => (
+                      <li key={paso} className="flex items-center gap-1.5" {...aparecer(i + 3)}>
+                        {i > 0 && (
+                          <span aria-hidden className="text-muted">
+                            →
+                          </span>
+                        )}
+                        <span className="rounded-full border border-border bg-card px-3 py-1.5 text-foreground/80">
+                          {paso}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div {...aparecer(7)}>
+                  <p className="mb-2 text-sm font-semibold text-accent">Con Even · 1 paso</p>
+                  <span className="brillo-paso inline-flex items-center gap-2 rounded-full border border-accent bg-accent/15 px-4 py-2 font-semibold text-accent-soft">
+                    🗣 {producto.problema.conEven}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </Seccion>
 
@@ -209,12 +257,27 @@ export default function Home() {
         <Seccion id="beneficios">
           <Titulo etiqueta="Por qué usarlo">Menos pantalla, más tú</Titulo>
           <div className="grid gap-8 md:grid-cols-3">
-            {producto.beneficios.map((b, i) => (
-              <div key={b.titulo} className="border-l-2 border-accent pl-5" {...aparecer(i + 1)}>
-                <h3 className="mb-2 text-2xl font-semibold">{b.titulo}</h3>
-                <p className="text-lg text-muted">{b.texto}</p>
-              </div>
-            ))}
+            {producto.beneficios.map((b, i) => {
+              const Icono = iconosBeneficios[i];
+              return (
+                <div
+                  key={b.titulo}
+                  className="rounded-2xl border border-border bg-card/70 p-7 transition-colors hover:border-accent/60"
+                  {...aparecer(i + 1)}
+                >
+                  {Icono && (
+                    <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-2xl border border-accent/25 bg-night/70">
+                      <Icono />
+                    </div>
+                  )}
+                  <p className="brillo mb-2 text-sm font-bold uppercase tracking-widest text-accent-soft">
+                    {b.destacado}
+                  </p>
+                  <h3 className="mb-2 text-2xl font-semibold">{b.titulo}</h3>
+                  <p className="text-lg text-muted">{b.texto}</p>
+                </div>
+              );
+            })}
           </div>
         </Seccion>
 

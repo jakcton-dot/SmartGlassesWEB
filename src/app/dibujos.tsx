@@ -3,13 +3,23 @@ import type { CSSProperties, ReactNode } from "react";
 // Dibujos de líneas turquesa (SVG) para "Cómo funciona" y "La visión".
 // Las animaciones están en globals.css (anim-onda, anim-destello, anim-escribir, anim-flujo).
 
-function Lienzo({ children, titulo }: { children: ReactNode; titulo: string }) {
+function Lienzo({
+  children,
+  titulo,
+  caja = "0 0 120 80",
+  tam = "h-20",
+}: {
+  children: ReactNode;
+  titulo: string;
+  caja?: string;
+  tam?: string;
+}) {
   return (
     <svg
-      viewBox="0 0 120 80"
+      viewBox={caja}
       role="img"
       aria-label={titulo}
-      className="dibujo h-20 w-auto text-accent"
+      className={`dibujo ${tam} w-auto text-accent`}
       fill="none"
       stroke="currentColor"
       strokeWidth={2.5}
@@ -139,6 +149,48 @@ export function DibujoGafasSolas() {
       <Destello x={60} y={16} tam={9} d={0} />
       <Destello x={80} y={12} tam={4} d={0.7} />
       <Destello x={40} y={14} tam={4} d={1.3} />
+    </Lienzo>
+  );
+}
+
+// ---- Íconos grandes de "Por qué usarlo" ----
+
+// Concéntrate: una diana con anillos que laten.
+export function IconoDiana() {
+  return (
+    <Lienzo titulo="Diana" caja="0 0 80 80" tam="h-[4.5rem]">
+      <circle cx="40" cy="40" r="30" />
+      <circle className="anim-destello-suave" style={retraso(0.3)} cx="40" cy="40" r="19" />
+      <circle cx="40" cy="40" r="8" />
+      <circle cx="40" cy="40" r="2.5" fill="currentColor" strokeWidth={0} />
+      <path d="M40 40 L66 14 M60 12 l6 2 l2 6" />
+    </Lienzo>
+  );
+}
+
+// Manos libres: una mano abierta que saluda.
+export function IconoMano() {
+  return (
+    <Lienzo titulo="Mano abierta" caja="0 0 80 80" tam="h-[4.5rem]">
+      <g className="anim-saludo">
+        <path d="M27 44 V22 a4 4 0 0 1 8 0 V38" />
+        <path d="M35 36 V16 a4 4 0 0 1 8 0 V36" />
+        <path d="M43 36 V19 a4 4 0 0 1 8 0 V38" />
+        <path d="M51 38 V27 a4 4 0 0 1 8 0 V48 c0 12 -8 22 -20 22 c-8 0 -13 -4 -17 -10 L14 48 a4 4 0 0 1 6 -5 L27 50" />
+      </g>
+    </Lienzo>
+  );
+}
+
+// Ahorra tiempo: un reloj con la aguja que gira.
+export function IconoReloj() {
+  return (
+    <Lienzo titulo="Reloj" caja="0 0 80 80" tam="h-[4.5rem]">
+      <circle cx="40" cy="42" r="28" />
+      <path d="M34 8 h12 M40 8 v6" />
+      <path d="M40 42 V28" />
+      <path className="anim-girar" d="M40 42 L54 42" />
+      <circle cx="40" cy="42" r="2.5" fill="currentColor" strokeWidth={0} />
     </Lienzo>
   );
 }

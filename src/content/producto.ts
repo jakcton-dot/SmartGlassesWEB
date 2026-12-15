@@ -39,6 +39,16 @@ export const producto = {
     titulo: "Revisar algo rápido nunca es rápido",
     texto:
       "Para ver un mensaje, traducir un texto o anotar una tarea tienes que sacar el celular, desbloquearlo y saltar entre varias apps. Cuando lo vuelves a guardar, ya perdiste la concentración.",
+    // Notificaciones que van llegando al celular del dibujo.
+    notificaciones: [
+      { icono: "💬", texto: "Grupo del colegio · 12 mensajes" },
+      { icono: "✉️", texto: "Correo: tarea de química" },
+      { icono: "⏰", texto: "Recordatorio: examen" },
+      { icono: "📸", texto: "Instagram · 5 notificaciones" },
+    ],
+    // Comparación de pasos: sin Even vs. con Even.
+    sinEven: ["Sacar el celular", "Desbloquearlo", "Abrir la app", "Buscar"],
+    conEven: "Decir «Hola Even»",
   },
 
   pasos: [
@@ -48,9 +58,21 @@ export const producto = {
   ],
 
   beneficios: [
-    { titulo: "Concéntrate", texto: "Menos veces sacando el celular en clase o mientras estudias." },
-    { titulo: "Manos libres", texto: "Útil si estás ocupado o tienes dificultades para ver la pantalla." },
-    { titulo: "Ahorra tiempo", texto: "Una frase reemplaza varios toques entre apps." },
+    {
+      titulo: "Concéntrate",
+      texto: "Menos veces sacando el celular en clase o mientras estudias.",
+      destacado: "Cero distracciones",
+    },
+    {
+      titulo: "Manos libres",
+      texto: "Útil si estás ocupado o tienes dificultades para ver la pantalla.",
+      destacado: "Sin tocar la pantalla",
+    },
+    {
+      titulo: "Ahorra tiempo",
+      texto: "Una frase reemplaza varios toques entre apps.",
+      destacado: "Una frase basta",
+    },
   ],
 
   // Funciones que ya tiene la app de Android.
