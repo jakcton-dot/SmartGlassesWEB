@@ -24,8 +24,19 @@
   --font-sans: var(--font-poppins);
 }
 
+/* La página se acomoda sola en cada sección al deslizar.
+   En el celular el acomodo es suave ("proximity") para poder leer secciones largas sin saltos. */
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+@media (min-width: 768px) and (min-height: 700px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+.seccion {
+  scroll-snap-align: start;
 }
 
 body {
@@ -74,7 +85,36 @@ body {
   animation: aparecer 0.7s ease-out both;
 }
 
+/* Al llegar a una sección, el contenido aparece subiendo, uno tras otro. */
+.con-animaciones [data-aparecer] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--orden, 0) * 90ms);
+}
+.con-animaciones [data-aparecer].visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* La portada aparece suave al abrir la página. */
+.entrada {
+  animation: aparecer 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--orden, 0) * 110ms);
+}
+
+/* Flecha de "Desliza". */
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.rebote {
+  animation: rebote 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .latido, .aparecer { animation: none; }
-  html { scroll-behavior: auto; }
+  .latido, .aparecer, .entrada, .rebote { animation: none; }
+  html { scroll-behavior: auto; scroll-snap-type: none; }
 }

@@ -1,10 +1,44 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { producto } from "@/content/producto";
 import VistaGafas from "./vista-gafas";
+import Animaciones from "./animaciones";
+import PuntosSecciones from "./puntos-secciones";
+
+// Las secciones de la página, en orden. Los puntitos del lado salen de esta lista.
+const secciones = [
+  { id: "inicio", nombre: "Inicio" },
+  { id: "problema", nombre: "El problema" },
+  { id: "como-funciona", nombre: "Cómo funciona" },
+  { id: "app", nombre: "La app" },
+  { id: "beneficios", nombre: "Por qué usarlo" },
+  { id: "vision", nombre: "La visión" },
+  { id: "preguntas", nombre: "Preguntas" },
+];
+
+// Cada sección ocupa toda la pantalla y la página se acomoda en ella al deslizar.
+function Seccion({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <section
+      id={id}
+      className="seccion flex min-h-svh w-full flex-col justify-center py-20"
+    >
+      {children}
+    </section>
+  );
+}
+
+// Marca un elemento para que aparezca subiendo al llegar a su sección.
+// "orden" le da un pequeño retraso para que las tarjetas salgan una tras otra.
+function aparecer(orden = 0) {
+  return {
+    "data-aparecer": "",
+    style: { "--orden": orden } as CSSProperties,
+  };
+}
 
 function Titulo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
   return (
-    <div className="mb-10">
+    <div className="mb-10" {...aparecer(0)}>
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{etiqueta}</p>
       <h2 className="text-3xl font-bold md:text-4xl">{children}</h2>
     </div>
@@ -13,73 +47,103 @@ function Titulo({ etiqueta, children }: { etiqueta: string; children: ReactNode 
 
 export default function Home() {
   return (
-    <div className="fondo-hud relative flex min-h-screen flex-col overflow-hidden">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <span className="text-xl font-bold tracking-tight">
-          SmartGlasses <span className="brillo text-accent">AI</span>
-        </span>
-        <nav className="flex items-center gap-2">
-          <a
-            href="#app"
-            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-foreground sm:block"
-          >
-            La app
-          </a>
-          <a
-            href="#como-funciona"
-            className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:border-accent hover:text-foreground"
-          >
-            Cómo funciona
-          </a>
-        </nav>
-      </header>
+    <div className="fondo-hud relative flex min-h-screen flex-col overflow-x-clip">
+      <Animaciones />
+      <PuntosSecciones secciones={secciones} />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
-        {/* Portada */}
-        <section className="grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
-          <div className="flex flex-col items-start gap-6">
-            <span className="rounded-full border border-accent/40 bg-accent/10 px-4 py-1 text-sm font-medium text-accent-soft">
-              {producto.etiqueta}
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:pr-12">
+        {/* Portada (con el menú de arriba) */}
+        <section id="inicio" className="seccion flex min-h-svh w-full flex-col">
+          <header className="flex w-full items-center justify-between py-6">
+            <span className="text-xl font-bold tracking-tight">
+              SmartGlasses <span className="brillo text-accent">AI</span>
             </span>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-              {producto.titulo}
-            </h1>
-            <p className="max-w-xl text-lg text-muted">{producto.subtitulo}</p>
-            <div className="flex flex-wrap gap-3">
+            <nav className="flex items-center gap-2">
               <a
                 href="#app"
-                className="rounded-full bg-accent px-7 py-3 text-lg font-bold text-night shadow-lg shadow-accent/30 transition hover:scale-[1.03]"
+                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-foreground sm:block"
               >
-                {producto.botonPrincipal}
+                La app
               </a>
               <a
                 href="#como-funciona"
-                className="rounded-full border border-border px-7 py-3 text-lg font-semibold transition hover:border-accent"
+                className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:border-accent hover:text-foreground"
               >
-                {producto.botonSecundario}
+                Cómo funciona
               </a>
+            </nav>
+          </header>
+
+          <div className="grid flex-1 items-center gap-12 py-10 md:grid-cols-2">
+            <div className="flex flex-col items-start gap-6">
+              <span
+                className="entrada rounded-full border border-accent/40 bg-accent/10 px-4 py-1 text-sm font-medium text-accent-soft"
+                style={{ "--orden": 0 } as CSSProperties}
+              >
+                {producto.etiqueta}
+              </span>
+              <h1
+                className="entrada text-4xl font-extrabold leading-tight tracking-tight md:text-6xl"
+                style={{ "--orden": 1 } as CSSProperties}
+              >
+                {producto.titulo}
+              </h1>
+              <p className="entrada max-w-xl text-lg text-muted" style={{ "--orden": 2 } as CSSProperties}>
+                {producto.subtitulo}
+              </p>
+              <div className="entrada flex flex-wrap gap-3" style={{ "--orden": 3 } as CSSProperties}>
+                <a
+                  href="#app"
+                  className="rounded-full bg-accent px-7 py-3 text-lg font-bold text-night shadow-lg shadow-accent/30 transition hover:scale-[1.03]"
+                >
+                  {producto.botonPrincipal}
+                </a>
+                <a
+                  href="#como-funciona"
+                  className="rounded-full border border-border px-7 py-3 text-lg font-semibold transition hover:border-accent"
+                >
+                  {producto.botonSecundario}
+                </a>
+              </div>
+            </div>
+
+            {/* Vista de gafas: escenas POV que cambian solas */}
+            <div className="entrada" style={{ "--orden": 2 } as CSSProperties}>
+              <VistaGafas />
             </div>
           </div>
 
-          {/* Vista de gafas: escenas POV que cambian solas */}
-          <VistaGafas />
+          <a
+            href="#problema"
+            className="entrada mx-auto mb-6 flex flex-col items-center gap-1 text-xs text-muted transition hover:text-accent"
+            style={{ "--orden": 5 } as CSSProperties}
+          >
+            Desliza
+            <span className="rebote text-lg text-accent" aria-hidden>
+              ↓
+            </span>
+          </a>
         </section>
 
         {/* El problema */}
-        <section className="py-12">
-          <div className="rounded-3xl border border-border bg-card/70 p-8 md:p-12">
+        <Seccion id="problema">
+          <div className="rounded-3xl border border-border bg-card/70 p-8 md:p-14" {...aparecer(0)}>
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">El problema</p>
-            <h2 className="mb-4 text-2xl font-bold md:text-3xl">{producto.problema.titulo}</h2>
-            <p className="max-w-3xl text-lg text-muted">{producto.problema.texto}</p>
+            <h2 className="mb-4 text-3xl font-bold md:text-5xl">{producto.problema.titulo}</h2>
+            <p className="max-w-3xl text-lg text-muted md:text-xl">{producto.problema.texto}</p>
           </div>
-        </section>
+        </Seccion>
 
         {/* Cómo funciona */}
-        <section id="como-funciona" className="scroll-mt-8 py-16">
+        <Seccion id="como-funciona">
           <Titulo etiqueta="Cómo funciona">Hablas, Even lo resuelve</Titulo>
           <div className="grid gap-6 md:grid-cols-3">
             {producto.pasos.map((paso, i) => (
-              <div key={paso.titulo} className="rounded-2xl border border-border bg-card p-7">
+              <div
+                key={paso.titulo}
+                className="rounded-2xl border border-border bg-card p-7"
+                {...aparecer(i + 1)}
+              >
                 <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-lg font-bold text-night">
                   {i + 1}
                 </span>
@@ -88,16 +152,17 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </section>
+        </Seccion>
 
         {/* Lo que ya hace la app */}
-        <section id="app" className="scroll-mt-8 py-16">
+        <Seccion id="app">
           <Titulo etiqueta="Ya funciona en Android">Lo que Even ya hace hoy</Titulo>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {producto.funciones.map((f) => (
+            {producto.funciones.map((f, i) => (
               <div
                 key={f.titulo}
-                className="rounded-2xl border border-border bg-card p-6 transition hover:border-accent/60"
+                className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent/60"
+                {...aparecer(i + 1)}
               >
                 <span className="mb-3 block text-3xl" aria-hidden>
                   {f.icono}
@@ -107,23 +172,23 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </section>
+        </Seccion>
 
         {/* Beneficios */}
-        <section className="py-16">
+        <Seccion id="beneficios">
           <Titulo etiqueta="Por qué usarlo">Menos pantalla, más tú</Titulo>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.beneficios.map((b) => (
-              <div key={b.titulo} className="border-l-2 border-accent pl-5">
-                <h3 className="mb-2 text-xl font-semibold">{b.titulo}</h3>
-                <p className="text-muted">{b.texto}</p>
+          <div className="grid gap-8 md:grid-cols-3">
+            {producto.beneficios.map((b, i) => (
+              <div key={b.titulo} className="border-l-2 border-accent pl-5" {...aparecer(i + 1)}>
+                <h3 className="mb-2 text-2xl font-semibold">{b.titulo}</h3>
+                <p className="text-lg text-muted">{b.texto}</p>
               </div>
             ))}
           </div>
-        </section>
+        </Seccion>
 
         {/* La visión */}
-        <section className="py-16">
+        <Seccion id="vision">
           <Titulo etiqueta="La visión">Del celular a unas gafas que piensan solas</Titulo>
           <ol className="grid gap-6 md:grid-cols-3">
             {producto.vision.map((v, i) => (
@@ -132,6 +197,7 @@ export default function Home() {
                 className={`rounded-2xl border p-7 ${
                   i === 0 ? "border-accent bg-accent/10" : "border-border bg-card"
                 }`}
+                {...aparecer(i + 1)}
               >
                 <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{v.etapa}</p>
                 <h3 className="mb-2 text-xl font-semibold">{v.titulo}</h3>
@@ -139,29 +205,35 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </section>
+        </Seccion>
 
-        {/* Preguntas frecuentes */}
-        <section className="py-16">
-          <Titulo etiqueta="Preguntas frecuentes">Lo que más nos preguntan</Titulo>
-          <div className="flex flex-col gap-3">
-            {producto.preguntas.map((p) => (
-              <details key={p.pregunta} className="group rounded-2xl border border-border bg-card p-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
-                  {p.pregunta}
-                  <span className="ml-4 text-accent transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-muted">{p.respuesta}</p>
-              </details>
-            ))}
+        {/* Preguntas frecuentes (con el pie de página al final) */}
+        <section id="preguntas" className="seccion flex min-h-svh w-full flex-col pt-20">
+          <div className="flex flex-1 flex-col justify-center">
+            <Titulo etiqueta="Preguntas frecuentes">Lo que más nos preguntan</Titulo>
+            <div className="flex flex-col gap-3">
+              {producto.preguntas.map((p, i) => (
+                <details
+                  key={p.pregunta}
+                  className="group rounded-2xl border border-border bg-card p-6"
+                  {...aparecer(i + 1)}
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
+                    {p.pregunta}
+                    <span className="ml-4 text-accent transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 text-muted">{p.respuesta}</p>
+                </details>
+              ))}
+            </div>
           </div>
+
+          <footer className="mt-16 flex w-full flex-col gap-2 border-t border-border py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+            <span>© 2026 {producto.nombre}</span>
+            <span>Hecho en NEXT</span>
+          </footer>
         </section>
       </main>
-
-      <footer className="mx-auto flex w-full max-w-6xl flex-col gap-2 border-t border-border px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© 2026 {producto.nombre}</span>
-        <span>Hecho en NEXT</span>
-      </footer>
     </div>
   );
 }
