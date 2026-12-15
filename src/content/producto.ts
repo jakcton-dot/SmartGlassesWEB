@@ -78,11 +78,13 @@ export const producto = {
   // Funciones que ya tiene la app de Android.
   funciones: [
     { icono: "🗣", titulo: "«Hola Even»", texto: "Actívalo solo con la voz y elige entre varias voces de IA." },
+    { icono: "☑", titulo: "Tareas por voz", texto: "Dile a Even «agrega tarea…» y la guarda con su fecha." },
     { icono: "🔔", titulo: "Resume tus notificaciones", texto: "Te cuenta lo importante sin que abras cada app." },
     { icono: "🌎", titulo: "Traduce al instante", texto: "Traduce a inglés, español o francés en vez de responder." },
     { icono: "📱", titulo: "Controla tu celular", texto: "Abre apps y hace acciones por ti con un comando de voz." },
     { icono: "👓", titulo: "Vista de gafas", texto: "Elige tamaño, posición y color del texto que ves." },
     { icono: "🏝", titulo: "Now Bar", texto: "Mira en tu pantalla si Even está escuchando, pensando o hablando." },
+    { icono: "🔗", titulo: "Tus dispositivos", texto: "Pregúntale qué audífonos o aparatos Bluetooth tienes conectados." },
   ],
 
   vision: [

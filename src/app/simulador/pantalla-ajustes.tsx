@@ -1,0 +1,160 @@
+"use client";
+
+import type { ReactNode } from "react";
+import {
+  coloresApp,
+  coloresGafas,
+  posGafas,
+  soloEnLaApp,
+  tamGafas,
+  temas,
+  type Ajustes,
+} from "./datos";
+
+// Pestaña "Ajustes": solo lo que cambia algo en la demo (como SettingsScreen.kt).
+export default function PantallaAjustes({
+  ajustes,
+  cambiar,
+}: {
+  ajustes: Ajustes;
+  cambiar: (cambio: Partial<Ajustes>) => void;
+}) {
+  const oscuro = ajustes.tema !== "claro";
+  return (
+    <div className="sim-scroll flex h-full flex-col gap-3 overflow-y-auto px-4 pt-3 pb-4">
+      <div>
+        <p className="text-xl font-bold">Ajustes</p>
+        <p className="sim-muted text-xs">SmartGlasses AI · Prototipo 1 · Even</p>
+      </div>
+
+      <Tarjeta titulo="🎨 APARIENCIA">
+        <p className="text-sm">Tema</p>
+        <div className="flex flex-wrap gap-1.5">
+          {temas.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={ajustes.tema === t.id}
+              onClick={() => cambiar({ tema: t.id })}
+              className="sim-chip px-2.5 py-1 text-xs"
+            >
+              {t.nombre}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm">Color de la app</p>
+        <div className="flex gap-2.5">
+          {coloresApp.map((c) => (
+            <Punto
+              key={c.id}
+              nombre={c.nombre}
+              color={oscuro ? c.oscuro : c.claro}
+              activo={ajustes.color === c.id}
+              onClick={() => cambiar({ color: c.id })}
+            />
+          ))}
+        </div>
+      </Tarjeta>
+
+      <Tarjeta titulo="👓 TEXTO DE LAS GAFAS">
+        <p className="text-sm">Tamaño del texto</p>
+        <Opciones
+          opciones={tamGafas}
+          actual={ajustes.gafasTam}
+          elegir={(id) => cambiar({ gafasTam: id })}
+        />
+        <p className="text-sm">Posición</p>
+        <Opciones opciones={posGafas} actual={ajustes.gafasPos} elegir={(id) => cambiar({ gafasPos: id })} />
+        <p className="text-sm">Color</p>
+        <div className="flex gap-2.5">
+          {coloresGafas.map((c) => (
+            <Punto
+              key={c.id}
+              nombre={c.nombre}
+              color={c.color}
+              activo={ajustes.gafasColor === c.id}
+              onClick={() => cambiar({ gafasColor: c.id })}
+            />
+          ))}
+        </div>
+        <p className="sim-muted text-[11px]">Míralo en la pestaña 👓 Gafas.</p>
+      </Tarjeta>
+
+      <Tarjeta titulo="📱 MÁS EN LA APP DE ANDROID">
+        <ul className="flex flex-col gap-2.5">
+          {soloEnLaApp.map((o) => (
+            <li key={o.titulo} className="flex items-start gap-2.5">
+              <span aria-hidden>{o.icono}</span>
+              <span className="flex-1">
+                <span className="block text-sm">{o.titulo}</span>
+                <span className="sim-muted block text-[11px] leading-snug">{o.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="sim-etiqueta self-start rounded-full px-2.5 py-1 text-[11px] font-semibold">
+          Disponible en la app de Android
+        </p>
+      </Tarjeta>
+    </div>
+  );
+}
+
+function Tarjeta({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="sim-card flex flex-col gap-2.5 p-4">
+      <p className="sim-primary-text text-[11px] font-bold tracking-wide">{titulo}</p>
+      {children}
+    </section>
+  );
+}
+
+function Opciones<T extends string>({
+  opciones,
+  actual,
+  elegir,
+}: {
+  opciones: { id: T; nombre: string }[];
+  actual: T;
+  elegir: (id: T) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {opciones.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          aria-pressed={actual === o.id}
+          onClick={() => elegir(o.id)}
+          className="sim-chip min-w-10 px-2.5 py-1 text-xs"
+        >
+          {o.nombre}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Punto({
+  nombre,
+  color,
+  activo,
+  onClick,
+}: {
+  nombre: string;
+  color: string;
+  activo: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={nombre}
+      aria-pressed={activo}
+      title={nombre}
+      className={`h-7 w-7 rounded-full transition ${activo ? "sim-punto-activo" : ""}`}
+      style={{ background: color }}
+    />
+  );
+}

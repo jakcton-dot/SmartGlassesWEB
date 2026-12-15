@@ -5,6 +5,7 @@ import Animaciones from "./animaciones";
 import PuntosSecciones from "./puntos-secciones";
 import LineaVision from "./linea-vision";
 import CelularNotificaciones from "./celular-notificaciones";
+import Simulador from "./simulador/simulador";
 import {
   DibujoGafasTexto,
   DibujoIA,
@@ -25,6 +26,7 @@ const secciones = [
   { id: "problema", nombre: "El problema" },
   { id: "como-funciona", nombre: "Cómo funciona" },
   { id: "app", nombre: "La app" },
+  { id: "prueba", nombre: "Pruébala aquí" },
   { id: "beneficios", nombre: "Por qué usarlo" },
   { id: "vision", nombre: "La visión" },
   { id: "preguntas", nombre: "Preguntas" },
@@ -236,7 +238,7 @@ export default function Home() {
         {/* Lo que ya hace la app */}
         <Seccion id="app">
           <Titulo etiqueta="Ya funciona en Android">Lo que Even ya hace hoy</Titulo>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {producto.funciones.map((f, i) => (
               <div
                 key={f.titulo}
@@ -250,6 +252,34 @@ export default function Home() {
                 <p className="text-muted">{f.texto}</p>
               </div>
             ))}
+          </div>
+        </Seccion>
+
+        {/* Simulador de la app */}
+        <Seccion id="prueba">
+          <div className="grid items-center gap-12 md:grid-cols-[1fr_auto]">
+            <div className="max-w-md">
+              <Titulo etiqueta="Pruébala aquí">Usa Even sin instalar nada</Titulo>
+              <p className="mb-6 text-lg text-muted" {...aparecer(1)}>
+                Este celular recrea la app de Android. Toca las pestañas, pregúntale algo a Even,
+                agrega tus tareas y cambia los colores de las gafas.
+              </p>
+              <span
+                className="mb-6 inline-flex rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent-soft"
+                {...aparecer(2)}
+              >
+                Demo · respuestas de ejemplo
+              </span>
+              <ul className="flex flex-col gap-2 text-muted" {...aparecer(3)}>
+                <li>✦ <span className="text-foreground">Even:</span> toca una pregunta de ejemplo.</li>
+                <li>☑ <span className="text-foreground">Tareas:</span> agrega, tacha y ponles fecha.</li>
+                <li>👓 <span className="text-foreground">Gafas:</span> mira la respuesta en el cristal.</li>
+                <li>⚙ <span className="text-foreground">Ajustes:</span> cambia el tema y los colores.</li>
+              </ul>
+            </div>
+            <div {...aparecer(2)}>
+              <Simulador />
+            </div>
           </div>
         </Seccion>
 

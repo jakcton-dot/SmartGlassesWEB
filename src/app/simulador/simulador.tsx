@@ -1,0 +1,89 @@
+"use client";
+
+import { useState, type CSSProperties } from "react";
+import { ajustesIniciales, tareasIniciales, variablesTema, type Ajustes, type Tarea } from "./datos";
+import { useEven } from "./usar-even";
+import PantallaEven from "./pantalla-even";
+import PantallaTareas from "./pantalla-tareas";
+import PantallaGafas from "./pantalla-gafas";
+import PantallaAjustes from "./pantalla-ajustes";
+
+const pestanas = [
+  { icono: "✦", nombre: "Even" },
+  { icono: "☑", nombre: "Tareas" },
+  { icono: "👓", nombre: "Gafas" },
+  { icono: "⚙", nombre: "Ajustes" },
+];
+
+// Simulador de la app de Android de Even, dentro de un celular dibujado.
+// Todo es de ejemplo y vive solo mientras la página está abierta.
+export default function Simulador() {
+  const [pestana, setPestana] = useState(0);
+  const [ajustes, setAjustes] = useState<Ajustes>(ajustesIniciales);
+  const [tareas, setTareas] = useState<Tarea[]>(tareasIniciales);
+  const even = useEven(tareas, setTareas);
+
+  const cambiar = (cambio: Partial<Ajustes>) => setAjustes((a) => ({ ...a, ...cambio }));
+  const cambiarVoz = () => cambiar({ voz: !ajustes.voz });
+
+  return (
+    <div className="relative mx-auto w-full max-w-[340px]">
+      <div className="absolute -inset-6 rounded-[3.5rem] bg-accent/15 blur-3xl" aria-hidden />
+
+      {/* Marco del celular */}
+      <div className="relative rounded-[2.6rem] border-2 border-accent/50 bg-night p-2.5 shadow-2xl shadow-accent/10">
+        <div
+          className="sim relative flex h-[min(640px,72svh)] min-h-[540px] flex-col overflow-hidden rounded-[2.1rem]"
+          style={variablesTema(ajustes) as CSSProperties}
+          role="region"
+          aria-label="Simulador de la app SmartGlasses AI"
+        >
+          {/* Barra de estado */}
+          <div
+            className={`flex items-center justify-between px-6 pt-2.5 pb-1 text-[11px] font-semibold ${
+              pestana === 2 ? "absolute inset-x-0 top-0 z-20 text-white" : ""
+            }`}
+          >
+            <span>9:41</span>
+            <span className="h-4 w-16 rounded-full bg-black" aria-hidden />
+            <span aria-hidden>▂▄▆ 🔋</span>
+          </div>
+
+          {/* Pantalla de la pestaña elegida */}
+          <div className="min-h-0 flex-1">
+            {pestana === 0 && <PantallaEven even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
+            {pestana === 1 && <PantallaTareas tareas={tareas} setTareas={setTareas} />}
+            {pestana === 2 && <PantallaGafas even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
+            {pestana === 3 && <PantallaAjustes ajustes={ajustes} cambiar={cambiar} />}
+          </div>
+
+          {/* Barra de pestañas de abajo */}
+          <nav className="sim-nav flex shrink-0 justify-around px-1 pt-2 pb-3" aria-label="Pestañas de la app">
+            {pestanas.map((p, i) => {
+              const activa = i === pestana;
+              return (
+                <button
+                  key={p.nombre}
+                  type="button"
+                  onClick={() => setPestana(i)}
+                  aria-current={activa ? "page" : undefined}
+                  className="flex w-16 flex-col items-center gap-1"
+                >
+                  <span
+                    className={`flex h-7 w-12 items-center justify-center rounded-full text-sm transition ${
+                      activa ? "sim-nav-activa" : ""
+                    }`}
+                    aria-hidden
+                  >
+                    {p.icono}
+                  </span>
+                  <span className={`text-[11px] ${activa ? "font-semibold" : "sim-muted"}`}>{p.nombre}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+    </div>
+  );
+}

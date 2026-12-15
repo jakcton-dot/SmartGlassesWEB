@@ -39,14 +39,13 @@ La app de Android (asistente "Even") ya existe y hace mucho más; la página la 
 - Capa 5 · Agente de voz: Even responde preguntas sobre el producto.
 
 ## Qué sigue (fuera del MVP)
-- Dictar tareas y pendientes por voz y guardarlos en una lista.
 - Leer y resumir correos, mensajes y notificaciones.
 - Guía para orientarse en lugares desconocidos.
 - Versión para iPhone.
 - Prototipo físico de las gafas que use este software.
 - Que todo el procesamiento de la IA esté dentro de las gafas, sin depender del celular.
 
-Ya funciona en mi app de Android: voz de Even (motor del celular o de Gemini, estilos y voces), activación con "Hola Even", traducción, Now Bar, control del celular por Accesibilidad, resumen de notificaciones, consulta de dispositivos Bluetooth y vista de gafas.
+Ya funciona en mi app de Android: voz de Even (motor del celular o de Gemini, estilos y voces), activación con "Hola Even", tareas y pendientes por voz (con fecha y recomendaciones), traducción, Now Bar, control del celular por Accesibilidad, resumen de notificaciones, consulta de dispositivos Bluetooth y vista de gafas.
 
 ## Preguntas que responde el agente de voz
 1. ¿Qué es SmartGlasses AI y para qué sirve?
