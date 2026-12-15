@@ -114,7 +114,73 @@ body {
   animation: rebote 1.6s ease-in-out infinite;
 }
 
+/* ---- Dibujos de "Cómo funciona" y "La visión" ---- */
+.dibujo {
+  filter: drop-shadow(0 0 6px rgb(20 184 166 / 0.55));
+}
+.dibujo .anim-onda,
+.dibujo .anim-destello,
+.dibujo .anim-escribir {
+  transform-box: fill-box;
+  animation-delay: var(--d, 0s);
+}
+
+/* Onda de voz: las barras suben y bajan. */
+@keyframes onda {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.anim-onda {
+  transform-origin: center;
+  animation: onda 1.1s ease-in-out infinite;
+}
+
+/* Destellos de IA que se encienden. */
+@keyframes destello {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.anim-destello {
+  transform-origin: center;
+  animation: destello 2s ease-in-out infinite;
+}
+
+/* Texto que se escribe en el lente de las gafas. */
+@keyframes escribir {
+  0% { transform: scaleX(0); opacity: 1; }
+  35%, 85% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.anim-escribir {
+  transform-origin: left center;
+  animation: escribir 3.2s ease-in-out infinite;
+}
+
+/* Línea punteada que fluye (conexión). */
+@keyframes flujo {
+  to { stroke-dashoffset: -8; }
+}
+.anim-flujo {
+  stroke-dasharray: 4 4;
+  animation: flujo 0.9s linear infinite;
+}
+
+/* Línea de tiempo: se llena hacia abajo en el celular y hacia la derecha en computador. */
+.linea-llena {
+  width: 100%;
+  height: calc(var(--avance, 0) * 100%);
+  transition: height 0.15s linear;
+}
+@media (min-width: 768px) {
+  .linea-llena {
+    height: 100%;
+    width: calc(var(--avance, 0) * 100%);
+    transition: width 0.15s linear;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .latido, .aparecer, .entrada, .rebote { animation: none; }
+  .latido, .aparecer, .entrada, .rebote,
+  .anim-onda, .anim-destello, .anim-escribir, .anim-flujo { animation: none; }
   html { scroll-behavior: auto; scroll-snap-type: none; }
 }

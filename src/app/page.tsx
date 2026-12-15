@@ -3,6 +3,11 @@ import { producto } from "@/content/producto";
 import VistaGafas from "./vista-gafas";
 import Animaciones from "./animaciones";
 import PuntosSecciones from "./puntos-secciones";
+import LineaVision from "./linea-vision";
+import { DibujoGafasTexto, DibujoIA, DibujoVoz } from "./dibujos";
+
+// Un dibujo por cada paso de "Cómo funciona", en el mismo orden.
+const dibujosPasos = [DibujoVoz, DibujoIA, DibujoGafasTexto];
 
 // Las secciones de la página, en orden. Los puntitos del lado salen de esta lista.
 const secciones = [
@@ -137,20 +142,46 @@ export default function Home() {
         {/* Cómo funciona */}
         <Seccion id="como-funciona">
           <Titulo etiqueta="Cómo funciona">Hablas, Even lo resuelve</Titulo>
-          <div className="grid gap-6 md:grid-cols-3">
-            {producto.pasos.map((paso, i) => (
-              <div
-                key={paso.titulo}
-                className="rounded-2xl border border-border bg-card p-7"
-                {...aparecer(i + 1)}
-              >
-                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-lg font-bold text-night">
-                  {i + 1}
-                </span>
-                <h3 className="mb-2 text-xl font-semibold">{paso.titulo}</h3>
-                <p className="text-muted">{paso.texto}</p>
-              </div>
-            ))}
+          <div className="grid gap-6 md:grid-cols-3 md:gap-10">
+            {producto.pasos.map((paso, i) => {
+              const Dibujo = dibujosPasos[i];
+              return (
+                <div
+                  key={paso.titulo}
+                  className="relative rounded-2xl border border-border bg-card p-7"
+                  {...aparecer(i + 1)}
+                >
+                  {Dibujo && (
+                    <div className="mb-6 flex h-24 items-center justify-center rounded-xl border border-accent/20 bg-night/60">
+                      <Dibujo />
+                    </div>
+                  )}
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-night">
+                      {i + 1}
+                    </span>
+                    <h3 className="text-xl font-semibold">{paso.titulo}</h3>
+                  </div>
+                  <p className="text-muted">{paso.texto}</p>
+
+                  {/* Flecha punteada hacia el siguiente paso (solo en computador) */}
+                  {i < producto.pasos.length - 1 && (
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 40 12"
+                      className="absolute top-[4.45rem] -right-[2.35rem] hidden w-8 text-accent md:block"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                    >
+                      <path className="anim-flujo" d="M2 6 H32" />
+                      <path d="M28 1 L34 6 L28 11" />
+                    </svg>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </Seccion>
 
@@ -190,21 +221,7 @@ export default function Home() {
         {/* La visión */}
         <Seccion id="vision">
           <Titulo etiqueta="La visión">Del celular a unas gafas que piensan solas</Titulo>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {producto.vision.map((v, i) => (
-              <li
-                key={v.etapa}
-                className={`rounded-2xl border p-7 ${
-                  i === 0 ? "border-accent bg-accent/10" : "border-border bg-card"
-                }`}
-                {...aparecer(i + 1)}
-              >
-                <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{v.etapa}</p>
-                <h3 className="mb-2 text-xl font-semibold">{v.titulo}</h3>
-                <p className="text-muted">{v.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <LineaVision etapas={producto.vision} />
         </Seccion>
 
         {/* Preguntas frecuentes (con el pie de página al final) */}
