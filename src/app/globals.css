@@ -57,7 +57,24 @@ body {
   animation: latido 1.4s ease-in-out infinite;
 }
 
+/* Brillo más fuerte, para leer el texto encima de una foto. */
+.brillo-fuerte {
+  text-shadow:
+    0 0 2px rgb(15 23 42 / 0.9),
+    0 0 16px rgb(20 184 166 / 0.8),
+    0 0 32px rgb(20 184 166 / 0.4);
+}
+
+/* El mensaje de Even aparece suave al cambiar de escena. */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.aparecer {
+  animation: aparecer 0.7s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .latido { animation: none; }
+  .latido, .aparecer { animation: none; }
   html { scroll-behavior: auto; }
 }

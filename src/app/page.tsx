@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { producto } from "@/content/producto";
+import VistaGafas from "./vista-gafas";
 
 function Titulo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
   return (
@@ -11,8 +12,6 @@ function Titulo({ etiqueta, children }: { etiqueta: string; children: ReactNode 
 }
 
 export default function Home() {
-  const { vistaGafas } = producto;
-
   return (
     <div className="fondo-hud relative flex min-h-screen flex-col overflow-hidden">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
@@ -62,28 +61,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Vista de gafas */}
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-6 rounded-[3rem] bg-accent/20 blur-3xl" aria-hidden />
-            <div className="relative rounded-[2rem] border border-accent/30 bg-night/90 p-7 shadow-2xl">
-              <div className="mb-6 flex items-center justify-between text-xs text-muted">
-                <span>👓 Vista de gafas</span>
-                <span className="flex items-center gap-2 text-accent-soft">
-                  <span className="latido h-2 w-2 rounded-full bg-accent" />
-                  {vistaGafas.estado}
-                </span>
-              </div>
-              <p className="mb-4 text-muted">{vistaGafas.pedido}</p>
-              <p className="brillo text-xl font-semibold leading-snug text-accent-soft md:text-2xl">
-                {vistaGafas.respuesta}
-              </p>
-              <div className="mt-6 flex items-end gap-1" aria-hidden>
-                {[3, 6, 9, 5, 8, 4, 7, 3, 6, 9, 5, 3].map((h, i) => (
-                  <span key={i} className="w-1.5 rounded-full bg-accent/70" style={{ height: `${h * 3}px` }} />
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Vista de gafas: escenas POV que cambian solas */}
+          <VistaGafas />
         </section>
 
         {/* El problema */}

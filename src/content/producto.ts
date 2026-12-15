@@ -12,12 +12,28 @@ export const producto = {
   botonPrincipal: "Conoce a Even",
   botonSecundario: "Cómo funciona",
 
-  // Lo que se ve en la vista de gafas de la portada.
-  vistaGafas: {
-    estado: "Escuchando…",
-    pedido: "«Hola Even, ¿qué tengo pendiente?»",
-    respuesta: "Tarea de química para el jueves y 2 mensajes nuevos de tu grupo.",
-  },
+  // Escenas de la vista de gafas de la portada (POV: lo que ves con las gafas puestas).
+  // Las fotos están en public/escenas/ (créditos en public/escenas/CREDITOS.md).
+  escenas: [
+    {
+      lugar: "Estudiando en tu escritorio",
+      foto: "/escenas/escritorio.jpg",
+      pedido: "«Hola Even, ¿algo nuevo?»",
+      respuesta: "Tienes 2 mensajes nuevos de tu grupo. ¿Te los resumo?",
+    },
+    {
+      lugar: "En el salón de clase",
+      foto: "/escenas/salon.jpg",
+      pedido: "«Hola Even, anota una tarea»",
+      respuesta: "Anotado: tarea de química para el jueves.",
+    },
+    {
+      lugar: "En un lugar nuevo",
+      foto: "/escenas/calle.jpg",
+      pedido: "«Hola Even, ¿cómo llego a la biblioteca?»",
+      respuesta: "Gira a la derecha en 50 metros.",
+    },
+  ],
 
   problema: {
     titulo: "Revisar algo rápido nunca es rápido",
