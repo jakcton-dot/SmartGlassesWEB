@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-/* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
+/* Marca SmartGlasses AI: azul noche + turquesa, estilo futurista y minimalista. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #f9fafb;
-  --border: #e5e7eb;
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --card: #111a2e;
+  --border: #1e293b;
+  --accent: #14b8a6;
+  --accent-soft: #5eead4;
+  --night: #0f172a;
 }
 
 @theme inline {
@@ -15,11 +18,46 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-night: var(--night);
   --font-sans: var(--font-poppins);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Texto que brilla, como en la pantalla de unas gafas. */
+.brillo {
+  text-shadow: 0 0 18px rgb(20 184 166 / 0.55);
+}
+
+/* Fondo con cuadrícula suave y luz turquesa. */
+.fondo-hud {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 70% 20%, rgb(20 184 166 / 0.18), transparent 70%),
+    linear-gradient(rgb(148 163 184 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+
+/* Punto que late, para "Escuchando…". */
+@keyframes latido {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.latido {
+  animation: latido 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latido { animation: none; }
+  html { scroll-behavior: auto; }
 }
