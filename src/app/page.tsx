@@ -7,6 +7,7 @@ import LineaVision from "./linea-vision";
 import CelularNotificaciones from "./celular-notificaciones";
 import Simulador from "./simulador/simulador";
 import BotonCuenta from "./boton-cuenta";
+import Logo from "./logo";
 import {
   DibujoGafasTexto,
   DibujoIA,
@@ -73,8 +74,11 @@ export default function Home() {
         {/* Portada (con el menú de arriba) */}
         <section id="inicio" className="seccion flex min-h-svh w-full flex-col">
           <header className="flex w-full items-center justify-between py-6">
-            <span className="text-lg font-semibold tracking-tight">
-              SmartGlasses <span className="font-normal text-accent">AI</span>
+            <span className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+              <Logo tam={32} decorativo />
+              <span>
+                SmartGlasses <span className="font-normal text-accent">AI</span>
+              </span>
             </span>
             <nav className="flex items-center gap-2">
               <a
@@ -344,7 +348,9 @@ export default function Home() {
           </div>
 
           <footer className="mt-16 flex w-full flex-col gap-2 border-t border-border py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-            <span>© 2026 {producto.nombre}</span>
+            <span className="flex items-center gap-2">
+              <Logo tam={20} decorativo className="opacity-80" />© 2026 {producto.nombre}
+            </span>
             <span>Hecho en NEXT</span>
           </footer>
         </section>

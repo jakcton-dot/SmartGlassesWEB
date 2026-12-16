@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Encabezado } from "./encabezado";
+import Logo from "../logo";
 import {
   coloresApp,
   encabezados,
@@ -116,6 +117,19 @@ export default function PantallaAjustes({
         </ul>
         <p className="sim-etiqueta self-start rounded-full px-2.5 py-1 text-[11px] font-semibold">
           Disponible en la app de Android
+        </p>
+      </Tarjeta>
+
+      <Tarjeta titulo="ℹ️ ACERCA DE">
+        <div className="flex items-center gap-3">
+          <Logo tam={48} />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold">SmartGlasses AI</p>
+            <p className="sim-muted text-[11px]">Prototipo 1 · Even</p>
+          </div>
+        </div>
+        <p className="sim-muted text-[11px] leading-snug">
+          Tu asistente de voz para las gafas: te responde sin que saques el celular.
         </p>
       </Tarjeta>
     </div>

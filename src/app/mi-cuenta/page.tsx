@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { signOut, withAuth } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
+import Logo from "../logo";
 
 export const metadata: Metadata = { title: `Mi cuenta · ${producto.nombre}` };
 
@@ -11,8 +12,11 @@ export default function MiCuenta() {
   return (
     <main className="fondo-elegante flex min-h-svh flex-col items-center px-6 py-8">
       <header className="flex w-full max-w-3xl items-center justify-between">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
-          SmartGlasses <span className="font-normal text-accent">AI</span>
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <Logo tam={32} decorativo />
+          <span>
+            SmartGlasses <span className="font-normal text-accent">AI</span>
+          </span>
         </Link>
         <form
           action={async () => {
