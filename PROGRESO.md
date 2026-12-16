@@ -21,3 +21,5 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 ## Notas
 
+
+- Capa 3 · Extra: buzón de ideas guardado en Supabase (tabla `ideas`, cada quien ve solo las suyas).
