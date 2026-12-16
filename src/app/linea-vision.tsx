@@ -55,7 +55,7 @@ export default function LineaVision({ etapas }: { etapas: Etapa[] }) {
         className="absolute top-3 bottom-3 left-[11px] w-0.5 bg-border md:top-[11px] md:right-[16.66%] md:bottom-auto md:left-[16.66%] md:h-0.5 md:w-auto"
       >
         <div
-          className="linea-llena absolute top-0 left-0 bg-accent shadow-[0_0_12px_rgba(20,184,166,0.8)]"
+          className="linea-llena absolute top-0 left-0 bg-accent"
           style={{ "--avance": avance } as CSSProperties}
         />
       </div>
@@ -75,7 +75,7 @@ export default function LineaVision({ etapas }: { etapas: Etapa[] }) {
               aria-hidden
               className={`absolute top-1 left-0 flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all duration-500 md:static md:mx-auto md:mb-6 ${
                 encendida
-                  ? "border-accent bg-accent shadow-[0_0_16px_rgba(20,184,166,0.9)]"
+                  ? "border-accent bg-accent"
                   : "border-border bg-background"
               }`}
             >
@@ -84,7 +84,7 @@ export default function LineaVision({ etapas }: { etapas: Etapa[] }) {
 
             <div
               className={`rounded-2xl border p-7 transition-colors duration-500 ${
-                encendida ? "border-accent/70 bg-accent/10" : "border-border bg-card"
+                encendida ? "border-accent/40 bg-card/60" : "border-border bg-card/40"
               }`}
             >
               <div
@@ -92,8 +92,8 @@ export default function LineaVision({ etapas }: { etapas: Etapa[] }) {
               >
                 <Dibujo />
               </div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{v.etapa}</p>
-              <h3 className="mb-2 text-xl font-semibold">{v.titulo}</h3>
+              <p className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-accent">{v.etapa}</p>
+              <h3 className="mb-2 text-xl font-medium">{v.titulo}</h3>
               <p className="text-muted">{v.texto}</p>
             </div>
           </li>

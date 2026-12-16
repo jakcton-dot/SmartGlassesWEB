@@ -27,7 +27,7 @@ export default function CelularNotificaciones({ notificaciones }: { notificacion
 
   return (
     <div className="relative mx-auto h-[23rem] w-[13.5rem]">
-      <div className="absolute -inset-4 rounded-[3rem] bg-accent/10 blur-2xl" aria-hidden />
+      <div className="absolute -inset-6 rounded-[3rem] bg-accent/[0.03] blur-2xl" aria-hidden />
 
       {/* El celular: dibujo de líneas */}
       <svg
@@ -47,12 +47,12 @@ export default function CelularNotificaciones({ notificaciones }: { notificacion
 
       {/* La hora y las notificaciones */}
       <div className="absolute inset-x-4 top-11 bottom-8 flex flex-col">
-        <p className="mb-3 text-center text-3xl font-semibold text-foreground/90">9:41</p>
+        <p className="mb-3 text-center text-3xl font-light text-foreground/90">9:41</p>
         <ul className="flex flex-col gap-2" aria-label="Notificaciones que llegan al celular">
           {notificaciones.map((n, i) => (
             <li
               key={n.texto}
-              className={`flex items-center gap-2 rounded-xl border border-accent/25 bg-card/95 px-3 py-2 text-xs leading-snug shadow-lg transition-all duration-500 ${
+              className={`flex items-center gap-2 rounded-xl border border-border bg-card/95 px-3 py-2 text-xs leading-snug shadow-lg transition-all duration-500 ${
                 i < visibles ? "translate-y-0 scale-100 opacity-100" : "-translate-y-2 scale-95 opacity-0"
               }`}
             >

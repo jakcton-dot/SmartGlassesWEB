@@ -31,9 +31,9 @@ export default function VistaGafas() {
 
   return (
     <div className="relative mx-auto w-full max-w-md">
-      <div className="absolute -inset-6 rounded-[3rem] bg-accent/20 blur-3xl" aria-hidden />
+      <div className="absolute -inset-10 rounded-[3rem] bg-accent/[0.04] blur-3xl" aria-hidden />
 
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-accent/30 bg-night shadow-2xl sm:aspect-[4/3] md:aspect-[4/5]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-night shadow-2xl shadow-black/40 sm:aspect-[4/3] md:aspect-[4/5]">
         {/* Fotos de fondo: se cruzan suavemente al cambiar de escena */}
         {escenas.map((e, i) => (
           <div
@@ -70,14 +70,14 @@ export default function VistaGafas() {
 
           <div key={actual} className="aparecer" aria-live="polite">
             <p className="mb-3 text-sm text-foreground/80">{escena.pedido}</p>
-            <p className="brillo-fuerte text-xl font-semibold leading-snug text-accent-soft md:text-2xl">
+            <p className="brillo-fuerte text-xl font-medium leading-snug text-accent-soft md:text-2xl">
               {escena.respuesta}
             </p>
             <div className="mt-5 flex items-end gap-1" aria-hidden>
               {[3, 6, 9, 5, 8, 4, 7, 3, 6, 9, 5, 3].map((h, i) => (
                 <span
                   key={i}
-                  className="w-1.5 rounded-full bg-accent/80"
+                  className="w-1.5 rounded-full bg-accent/70"
                   style={{ height: `${h * 3}px` }}
                 />
               ))}

@@ -28,10 +28,10 @@ export default function Simulador() {
 
   return (
     <div className="relative mx-auto w-full max-w-[340px]">
-      <div className="absolute -inset-6 rounded-[3.5rem] bg-accent/15 blur-3xl" aria-hidden />
+      <div className="absolute -inset-10 rounded-[3.5rem] bg-accent/[0.04] blur-3xl" aria-hidden />
 
       {/* Marco del celular */}
-      <div className="relative rounded-[2.6rem] border-2 border-accent/50 bg-night p-2.5 shadow-2xl shadow-accent/10">
+      <div className="relative rounded-[2.6rem] border border-white/10 bg-[#0b0f17] p-2.5 shadow-2xl shadow-black/50">
         <div
           className="sim relative flex h-[min(640px,72svh)] min-h-[540px] flex-col overflow-hidden rounded-[2.1rem]"
           style={variablesTema(ajustes) as CSSProperties}

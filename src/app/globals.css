@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Marca SmartGlasses AI: azul noche + turquesa, estilo futurista y minimalista. */
+/* Marca SmartGlasses AI: azul noche + turquesa, estilo minimalista y elegante. */
 :root {
-  --background: #0b1120;
-  --foreground: #e2e8f0;
-  --muted: #94a3b8;
-  --card: #111a2e;
-  --border: #1e293b;
+  --background: #070b14;
+  --foreground: #e8edf3;
+  --muted: #8b96a7;
+  --card: #0d1320;
+  --border: #1a2231;
   --accent: #14b8a6;
   --accent-soft: #5eead4;
   --night: #0f172a;
@@ -43,56 +43,48 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Texto que brilla, como en la pantalla de unas gafas. */
-.brillo {
-  text-shadow: 0 0 18px rgb(20 184 166 / 0.55);
+/* Fondo liso azul noche, con una luz muy suave arriba. */
+.fondo-elegante {
+  background-image: radial-gradient(ellipse 70% 45% at 50% -8%, rgb(20 184 166 / 0.07), transparent 70%);
+  background-repeat: no-repeat;
 }
 
-/* Fondo con cuadrícula suave y luz turquesa. */
-.fondo-hud {
-  background-image:
-    radial-gradient(ellipse 60% 50% at 70% 20%, rgb(20 184 166 / 0.18), transparent 70%),
-    linear-gradient(rgb(148 163 184 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 0.05) 1px, transparent 1px);
-  background-size: auto, 40px 40px, 40px 40px;
-}
-
-/* Punto que late, para "Escuchando…". */
+/* Punto que se apaga y prende suave, para "Escuchando…". */
 @keyframes latido {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 .latido {
-  animation: latido 1.4s ease-in-out infinite;
+  animation: latido 2.4s ease-in-out infinite;
 }
 
-/* Brillo más fuerte, para leer el texto encima de una foto. */
+/* Sombra discreta para leer el texto encima de una foto. */
 .brillo-fuerte {
   text-shadow:
-    0 0 2px rgb(15 23 42 / 0.9),
-    0 0 16px rgb(20 184 166 / 0.8),
-    0 0 32px rgb(20 184 166 / 0.4);
+    0 1px 2px rgb(0 0 0 / 0.7),
+    0 0 14px rgb(0 0 0 / 0.45);
 }
 
 /* El mensaje de Even aparece suave al cambiar de escena. */
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .aparecer {
-  animation: aparecer 0.7s ease-out both;
+  animation: aparecer 0.9s ease-out both;
 }
 
 /* Al llegar a una sección, el contenido aparece subiendo, uno tras otro. */
 .con-animaciones [data-aparecer] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(14px);
   transition:
-    opacity 0.7s ease-out,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--orden, 0) * 90ms);
+    opacity 1.1s ease-out,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--orden, 0) * 120ms);
 }
 .con-animaciones [data-aparecer].visible {
   opacity: 1;
@@ -101,22 +93,22 @@ body {
 
 /* La portada aparece suave al abrir la página. */
 .entrada {
-  animation: aparecer 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--orden, 0) * 110ms);
+  animation: aparecer 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--orden, 0) * 140ms);
 }
 
 /* Flecha de "Desliza". */
 @keyframes rebote {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+  50% { transform: translateY(3px); }
 }
 .rebote {
-  animation: rebote 1.6s ease-in-out infinite;
+  animation: rebote 2.6s ease-in-out infinite;
 }
 
 /* ---- Dibujos de "Cómo funciona" y "La visión" ---- */
 .dibujo {
-  filter: drop-shadow(0 0 6px rgb(20 184 166 / 0.55));
+  opacity: 0.85;
 }
 .dibujo .anim-onda,
 .dibujo .anim-destello,
@@ -132,7 +124,7 @@ body {
 }
 .anim-onda {
   transform-origin: center;
-  animation: onda 1.1s ease-in-out infinite;
+  animation: onda 1.8s ease-in-out infinite;
 }
 
 /* Destellos de IA que se encienden. */
@@ -142,7 +134,7 @@ body {
 }
 .anim-destello {
   transform-origin: center;
-  animation: destello 2s ease-in-out infinite;
+  animation: destello 3.2s ease-in-out infinite;
 }
 
 /* Texto que se escribe en el lente de las gafas. */
@@ -153,7 +145,7 @@ body {
 }
 .anim-escribir {
   transform-origin: left center;
-  animation: escribir 3.2s ease-in-out infinite;
+  animation: escribir 4.4s ease-in-out infinite;
 }
 
 /* Anillo de la diana que late suave. */
@@ -164,7 +156,7 @@ body {
 .anim-destello-suave {
   transform-box: fill-box;
   transform-origin: center;
-  animation: latido-suave 2.4s ease-in-out infinite;
+  animation: latido-suave 3.6s ease-in-out infinite;
   animation-delay: var(--d, 0s);
 }
 
@@ -178,7 +170,7 @@ body {
 .anim-saludo {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: saludo 3s ease-in-out infinite;
+  animation: saludo 4.5s ease-in-out infinite;
 }
 
 /* La aguja del reloj gira. */
@@ -188,16 +180,7 @@ body {
 .anim-girar {
   transform-box: view-box;
   transform-origin: 40px 42px;
-  animation: girar 4s linear infinite;
-}
-
-/* El "1 paso" con Even brilla. */
-@keyframes brillo-paso {
-  0%, 100% { box-shadow: 0 0 0 rgb(20 184 166 / 0); }
-  50% { box-shadow: 0 0 24px rgb(20 184 166 / 0.6); }
-}
-.brillo-paso {
-  animation: brillo-paso 2.2s ease-in-out infinite;
+  animation: girar 8s linear infinite;
 }
 
 /* Línea punteada que fluye (conexión). */
@@ -206,7 +189,7 @@ body {
 }
 .anim-flujo {
   stroke-dasharray: 4 4;
-  animation: flujo 0.9s linear infinite;
+  animation: flujo 1.6s linear infinite;
 }
 
 /* Línea de tiempo: se llena hacia abajo en el celular y hacia la derecha en computador. */
@@ -226,7 +209,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .latido, .aparecer, .entrada, .rebote,
   .anim-onda, .anim-destello, .anim-escribir, .anim-flujo,
-  .anim-destello-suave, .anim-saludo, .anim-girar, .brillo-paso { animation: none; }
+  .anim-destello-suave, .anim-saludo, .anim-girar { animation: none; }
   html { scroll-behavior: auto; scroll-snap-type: none; }
 }
 

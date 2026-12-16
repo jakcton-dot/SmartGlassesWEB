@@ -6,7 +6,7 @@ import { useAuth } from "@workos-inc/authkit-nextjs/components";
 export default function BotonCuenta() {
   const { user, loading } = useAuth();
   const clase =
-    "rounded-full bg-accent px-5 py-2 text-sm font-semibold text-night transition hover:bg-accent-soft";
+    "rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition hover:border-muted";
 
   if (loading) return <span className="h-9 w-24 rounded-full bg-card" aria-hidden />;
   if (user)

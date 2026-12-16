@@ -38,7 +38,7 @@ function Seccion({ id, children }: { id: string; children: ReactNode }) {
   return (
     <section
       id={id}
-      className="seccion flex min-h-svh w-full flex-col justify-center py-20"
+      className="seccion flex min-h-svh w-full flex-col justify-center py-24"
     >
       {children}
     </section>
@@ -56,36 +56,36 @@ function aparecer(orden = 0) {
 
 function Titulo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
   return (
-    <div className="mb-10" {...aparecer(0)}>
-      <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">{etiqueta}</p>
-      <h2 className="text-3xl font-bold md:text-4xl">{children}</h2>
+    <div className="mb-14" {...aparecer(0)}>
+      <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">{etiqueta}</p>
+      <h2 className="text-3xl font-semibold tracking-tight md:text-[2.75rem] md:leading-tight">{children}</h2>
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <div className="fondo-hud relative flex min-h-screen flex-col overflow-x-clip">
+    <div className="fondo-elegante relative flex min-h-screen flex-col overflow-x-clip">
       <Animaciones />
       <PuntosSecciones secciones={secciones} />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:pr-12">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:pl-20 sm:pr-8 xl:pl-24">
         {/* Portada (con el menú de arriba) */}
         <section id="inicio" className="seccion flex min-h-svh w-full flex-col">
           <header className="flex w-full items-center justify-between py-6">
-            <span className="text-xl font-bold tracking-tight">
-              SmartGlasses <span className="brillo text-accent">AI</span>
+            <span className="text-lg font-semibold tracking-tight">
+              SmartGlasses <span className="font-normal text-accent">AI</span>
             </span>
             <nav className="flex items-center gap-2">
               <a
                 href="#app"
-                className="hidden rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-foreground sm:block"
+                className="hidden rounded-full px-4 py-2 text-sm font-medium text-muted transition hover:text-foreground sm:block"
               >
                 La app
               </a>
               <a
                 href="#como-funciona"
-                className="hidden rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:border-accent hover:text-foreground sm:block"
+                className="hidden rounded-full px-4 py-2 text-sm font-medium text-muted transition hover:text-foreground sm:block"
               >
                 Cómo funciona
               </a>
@@ -93,33 +93,34 @@ export default function Home() {
             </nav>
           </header>
 
-          <div className="grid flex-1 items-center gap-12 py-10 md:grid-cols-2">
+          <div className="grid flex-1 items-center gap-12 py-4 md:grid-cols-2">
             <div className="flex flex-col items-start gap-6">
               <span
-                className="entrada rounded-full border border-accent/40 bg-accent/10 px-4 py-1 text-sm font-medium text-accent-soft"
+                className="entrada inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm text-muted"
                 style={{ "--orden": 0 } as CSSProperties}
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {producto.etiqueta}
               </span>
               <h1
-                className="entrada text-4xl font-extrabold leading-tight tracking-tight md:text-6xl"
+                className="entrada text-4xl font-semibold leading-[1.08] tracking-tight md:text-[4rem]"
                 style={{ "--orden": 1 } as CSSProperties}
               >
                 {producto.titulo}
               </h1>
-              <p className="entrada max-w-xl text-lg text-muted" style={{ "--orden": 2 } as CSSProperties}>
+              <p className="entrada max-w-lg text-lg leading-relaxed text-muted" style={{ "--orden": 2 } as CSSProperties}>
                 {producto.subtitulo}
               </p>
-              <div className="entrada flex flex-wrap gap-3" style={{ "--orden": 3 } as CSSProperties}>
+              <div className="entrada mt-2 flex flex-wrap gap-3" style={{ "--orden": 3 } as CSSProperties}>
                 <a
                   href="#app"
-                  className="rounded-full bg-accent px-7 py-3 text-lg font-bold text-night shadow-lg shadow-accent/30 transition hover:scale-[1.03]"
+                  className="rounded-full bg-accent px-7 py-3 font-medium text-night transition hover:bg-accent-soft"
                 >
                   {producto.botonPrincipal}
                 </a>
                 <a
                   href="#como-funciona"
-                  className="rounded-full border border-border px-7 py-3 text-lg font-semibold transition hover:border-accent"
+                  className="rounded-full border border-border px-7 py-3 font-medium transition hover:border-muted"
                 >
                   {producto.botonSecundario}
                 </a>
@@ -134,11 +135,11 @@ export default function Home() {
 
           <a
             href="#problema"
-            className="entrada mx-auto mb-6 flex flex-col items-center gap-1 text-xs text-muted transition hover:text-accent"
+            className="entrada mx-auto mb-5 flex flex-col items-center gap-1 text-xs tracking-widest text-muted uppercase transition hover:text-foreground"
             style={{ "--orden": 5 } as CSSProperties}
           >
             Desliza
-            <span className="rebote text-lg text-accent" aria-hidden>
+            <span className="rebote text-base" aria-hidden>
               ↓
             </span>
           </a>
@@ -147,10 +148,10 @@ export default function Home() {
         {/* El problema */}
         <Seccion id="problema">
           <div className="grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
-            <div className="rounded-3xl border border-border bg-card/70 p-8 md:p-12" {...aparecer(0)}>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">El problema</p>
-              <h2 className="mb-4 text-3xl font-bold md:text-5xl">{producto.problema.titulo}</h2>
-              <p className="max-w-3xl text-lg text-muted md:text-xl">{producto.problema.texto}</p>
+            <div className="rounded-3xl border border-border bg-card/40 p-8 md:p-12" {...aparecer(0)}>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.22em] text-accent">El problema</p>
+              <h2 className="mb-5 text-3xl font-semibold tracking-tight md:text-5xl md:leading-tight">{producto.problema.titulo}</h2>
+              <p className="max-w-3xl text-lg leading-relaxed text-muted md:text-xl">{producto.problema.texto}</p>
             </div>
 
             <div className="flex flex-col items-center gap-8">
@@ -162,7 +163,7 @@ export default function Home() {
               {/* Comparación: 4 pasos sin Even contra 1 paso con Even */}
               <div className="flex w-full flex-col gap-4">
                 <div {...aparecer(2)}>
-                  <p className="mb-2 text-sm font-semibold text-muted">
+                  <p className="mb-3 text-sm text-muted">
                     Sin Even · {producto.problema.sinEven.length} pasos
                   </p>
                   <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm">
@@ -173,7 +174,7 @@ export default function Home() {
                             →
                           </span>
                         )}
-                        <span className="rounded-full border border-border bg-card px-3 py-1.5 text-foreground/80">
+                        <span className="rounded-full border border-border px-3 py-1.5 text-foreground/75">
                           {paso}
                         </span>
                       </li>
@@ -181,8 +182,8 @@ export default function Home() {
                   </ol>
                 </div>
                 <div {...aparecer(7)}>
-                  <p className="mb-2 text-sm font-semibold text-accent">Con Even · 1 paso</p>
-                  <span className="brillo-paso inline-flex items-center gap-2 rounded-full border border-accent bg-accent/15 px-4 py-2 font-semibold text-accent-soft">
+                  <p className="mb-3 text-sm text-accent">Con Even · 1 paso</p>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-accent/50 px-4 py-2 font-medium text-foreground">
                     🗣 {producto.problema.conEven}
                   </span>
                 </div>
@@ -200,28 +201,28 @@ export default function Home() {
               return (
                 <div
                   key={paso.titulo}
-                  className="relative rounded-2xl border border-border bg-card p-7"
+                  className="relative rounded-2xl border border-border bg-card/40 p-7"
                   {...aparecer(i + 1)}
                 >
                   {Dibujo && (
-                    <div className="mb-6 flex h-24 items-center justify-center rounded-xl border border-accent/20 bg-night/60">
+                    <div className="mb-6 flex h-24 items-center justify-center rounded-xl bg-white/[0.02]">
                       <Dibujo />
                     </div>
                   )}
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-night">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/50 text-sm text-accent">
                       {i + 1}
                     </span>
-                    <h3 className="text-xl font-semibold">{paso.titulo}</h3>
+                    <h3 className="text-xl font-medium">{paso.titulo}</h3>
                   </div>
-                  <p className="text-muted">{paso.texto}</p>
+                  <p className="leading-relaxed text-muted">{paso.texto}</p>
 
                   {/* Flecha punteada hacia el siguiente paso (solo en computador) */}
                   {i < producto.pasos.length - 1 && (
                     <svg
                       aria-hidden
                       viewBox="0 0 40 12"
-                      className="absolute top-[4.45rem] -right-[2.35rem] hidden w-8 text-accent md:block"
+                      className="absolute top-[4.45rem] -right-[2.35rem] hidden w-8 text-muted/50 md:block"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={2}
@@ -244,14 +245,14 @@ export default function Home() {
             {producto.funciones.map((f, i) => (
               <div
                 key={f.titulo}
-                className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent/60"
+                className="rounded-2xl border border-border bg-card/40 p-6 transition-colors duration-500 hover:border-muted/40"
                 {...aparecer(i + 1)}
               >
-                <span className="mb-3 block text-3xl" aria-hidden>
+                <span className="mb-4 block text-2xl" aria-hidden>
                   {f.icono}
                 </span>
-                <h3 className="mb-1 text-lg font-semibold">{f.titulo}</h3>
-                <p className="text-muted">{f.texto}</p>
+                <h3 className="mb-1.5 text-base font-medium">{f.titulo}</h3>
+                <p className="text-sm leading-relaxed text-muted">{f.texto}</p>
               </div>
             ))}
           </div>
@@ -262,17 +263,18 @@ export default function Home() {
           <div className="grid items-center gap-12 md:grid-cols-[1fr_auto]">
             <div className="max-w-md">
               <Titulo etiqueta="Pruébala aquí">Usa Even sin instalar nada</Titulo>
-              <p className="mb-6 text-lg text-muted" {...aparecer(1)}>
+              <p className="mb-6 text-lg leading-relaxed text-muted" {...aparecer(1)}>
                 Este celular recrea la app de Android. Toca las pestañas, pregúntale algo a Even,
                 agrega tus tareas y cambia los colores de las gafas.
               </p>
               <span
-                className="mb-6 inline-flex rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent-soft"
+                className="mb-8 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted"
                 {...aparecer(2)}
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 Demo · respuestas de ejemplo
               </span>
-              <ul className="flex flex-col gap-2 text-muted" {...aparecer(3)}>
+              <ul className="flex flex-col gap-3 text-muted" {...aparecer(3)}>
                 <li>✦ <span className="text-foreground">Even:</span> toca una pregunta de ejemplo.</li>
                 <li>☑ <span className="text-foreground">Tareas:</span> agrega, tacha y ponles fecha.</li>
                 <li>👓 <span className="text-foreground">Gafas:</span> mira la respuesta en el cristal.</li>
@@ -294,19 +296,19 @@ export default function Home() {
               return (
                 <div
                   key={b.titulo}
-                  className="rounded-2xl border border-border bg-card/70 p-7 transition-colors hover:border-accent/60"
+                  className="rounded-2xl border border-border bg-card/40 p-7 transition-colors duration-500 hover:border-muted/40"
                   {...aparecer(i + 1)}
                 >
                   {Icono && (
-                    <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-2xl border border-accent/25 bg-night/70">
+                    <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-2xl bg-white/[0.02]">
                       <Icono />
                     </div>
                   )}
-                  <p className="brillo mb-2 text-sm font-bold uppercase tracking-widest text-accent-soft">
+                  <p className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-accent">
                     {b.destacado}
                   </p>
-                  <h3 className="mb-2 text-2xl font-semibold">{b.titulo}</h3>
-                  <p className="text-lg text-muted">{b.texto}</p>
+                  <h3 className="mb-2 text-2xl font-medium tracking-tight">{b.titulo}</h3>
+                  <p className="text-lg leading-relaxed text-muted">{b.texto}</p>
                 </div>
               );
             })}
@@ -320,21 +322,21 @@ export default function Home() {
         </Seccion>
 
         {/* Preguntas frecuentes (con el pie de página al final) */}
-        <section id="preguntas" className="seccion flex min-h-svh w-full flex-col pt-20">
+        <section id="preguntas" className="seccion flex min-h-svh w-full flex-col pt-24">
           <div className="flex flex-1 flex-col justify-center">
             <Titulo etiqueta="Preguntas frecuentes">Lo que más nos preguntan</Titulo>
             <div className="flex flex-col gap-3">
               {producto.preguntas.map((p, i) => (
                 <details
                   key={p.pregunta}
-                  className="group rounded-2xl border border-border bg-card p-6"
+                  className="group rounded-2xl border border-border bg-card/40 p-6 transition-colors duration-500 open:border-muted/40"
                   {...aparecer(i + 1)}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium">
                     {p.pregunta}
-                    <span className="ml-4 text-accent transition group-open:rotate-45">+</span>
+                    <span className="ml-4 font-light text-muted transition duration-300 group-open:rotate-45 group-open:text-accent">+</span>
                   </summary>
-                  <p className="mt-3 text-muted">{p.respuesta}</p>
+                  <p className="mt-3 leading-relaxed text-muted">{p.respuesta}</p>
                 </details>
               ))}
             </div>

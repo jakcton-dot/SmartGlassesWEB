@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 type Seccion = { id: string; nombre: string };
 
-// Puntitos a un lado de la pantalla: muestran en qué sección vas y llevan a otra al tocarlos.
+// Líneas finas al lado izquierdo de la pantalla: muestran en qué sección vas y llevan a otra al tocarlos.
 export default function PuntosSecciones({ secciones }: { secciones: Seccion[] }) {
   const [actual, setActual] = useState(secciones[0]?.id);
 
@@ -28,7 +28,7 @@ export default function PuntosSecciones({ secciones }: { secciones: Seccion[] })
   return (
     <nav
       aria-label="Secciones de la página"
-      className="fixed top-1/2 right-1 z-40 flex -translate-y-1/2 flex-col sm:right-4"
+      className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col sm:left-4"
     >
       {secciones.map(({ id, nombre }) => {
         const activa = id === actual;
@@ -38,19 +38,26 @@ export default function PuntosSecciones({ secciones }: { secciones: Seccion[] })
             href={`#${id}`}
             aria-label={nombre}
             aria-current={activa ? "true" : undefined}
-            className="group flex h-6 w-6 items-center justify-center sm:h-7 sm:w-7"
+            className="group flex h-6 items-center gap-3 pl-1 sm:h-7 sm:pl-0"
           >
-            {/* Nombre de la sección, solo en computador al pasar el mouse */}
-            <span className="pointer-events-none absolute right-9 hidden rounded-full bg-night/90 px-3 py-1 text-xs whitespace-nowrap text-foreground opacity-0 transition group-hover:opacity-100 sm:block">
-              {nombre}
-            </span>
+            {/* Línea fina: la de la sección actual se alarga y se pone turquesa */}
             <span
-              className={`block rounded-full transition-all duration-300 ${
+              className={`block h-px transition-all duration-500 ease-out ${
                 activa
-                  ? "h-4 w-1.5 bg-accent shadow-[0_0_10px_rgba(20,184,166,0.8)] sm:h-5 sm:w-2"
-                  : "h-1.5 w-1.5 bg-muted/40 group-hover:bg-muted sm:h-2 sm:w-2"
+                  ? "w-3.5 bg-accent sm:w-6"
+                  : "w-2 bg-muted/35 group-hover:w-3.5 group-hover:bg-muted sm:w-4 sm:group-hover:w-5"
               }`}
             />
+            {/* Nombre: al pasar el mouse; en pantallas grandes, también el de la sección actual */}
+            <span
+              className={`pointer-events-none hidden text-[11px] tracking-wide whitespace-nowrap transition-opacity duration-500 sm:block ${
+                activa
+                  ? "text-accent opacity-0 group-hover:opacity-100 xl:opacity-100"
+                  : "text-muted opacity-0 group-hover:opacity-100"
+              }`}
+            >
+              {nombre}
+            </span>
           </a>
         );
       })}
