@@ -6,6 +6,7 @@ import PuntosSecciones from "./puntos-secciones";
 import LineaVision from "./linea-vision";
 import CelularNotificaciones from "./celular-notificaciones";
 import Simulador from "./simulador/simulador";
+import BotonCuenta from "./boton-cuenta";
 import {
   DibujoGafasTexto,
   DibujoIA,
@@ -84,10 +85,11 @@ export default function Home() {
               </a>
               <a
                 href="#como-funciona"
-                className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:border-accent hover:text-foreground"
+                className="hidden rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:border-accent hover:text-foreground sm:block"
               >
                 Cómo funciona
               </a>
+              <BotonCuenta />
             </nav>
           </header>
 
