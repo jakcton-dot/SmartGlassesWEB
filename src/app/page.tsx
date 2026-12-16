@@ -8,6 +8,7 @@ import CelularNotificaciones from "./celular-notificaciones";
 import Simulador from "./simulador/simulador";
 import BotonCuenta from "./boton-cuenta";
 import Logo from "./logo";
+import Buzon from "./buzon/buzon";
 import {
   DibujoGafasTexto,
   DibujoIA,
@@ -29,6 +30,7 @@ const secciones = [
   { id: "como-funciona", nombre: "Cómo funciona" },
   { id: "app", nombre: "La app" },
   { id: "prueba", nombre: "Pruébala aquí" },
+  { id: "ideas", nombre: "Buzón de ideas" },
   { id: "beneficios", nombre: "Por qué usarlo" },
   { id: "vision", nombre: "La visión" },
   { id: "preguntas", nombre: "Preguntas" },
@@ -288,6 +290,22 @@ export default function Home() {
             </div>
             <div {...aparecer(2)}>
               <Simulador />
+            </div>
+          </div>
+        </Seccion>
+
+        {/* Buzón de ideas (se guarda en Supabase) */}
+        <Seccion id="ideas">
+          <div className="grid items-center gap-12 md:grid-cols-2">
+            <div className="max-w-md">
+              <Titulo etiqueta="Buzón de ideas">¿Qué te gustaría que hiciera Even?</Titulo>
+              <p className="text-lg leading-relaxed text-muted" {...aparecer(1)}>
+                SmartGlasses AI se construye con ideas de estudiantes como tú. Cuéntanos qué función
+                te sirve, qué cambiarías del diseño o si algo no funciona.
+              </p>
+            </div>
+            <div {...aparecer(2)}>
+              <Buzon />
             </div>
           </div>
         </Seccion>
