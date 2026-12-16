@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { Fase } from "./orbe";
-import { preguntas, responder, type Pregunta, type Tarea } from "./datos";
+import { preguntas, responder, type Gasto, type Pregunta, type Tarea } from "./datos";
 
-export type Mensaje = { id: number; deUsuario: boolean; texto: string };
+// "grafico": la burbuja de Even trae un gráfico de pastel de los gastos.
+export type Mensaje = { id: number; deUsuario: boolean; texto: string; grafico?: boolean };
 
 // Tiempos de la demo (en milisegundos).
 const MS_ESCUCHAR = 1000;
@@ -15,7 +16,12 @@ const sinMovimiento = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // El "motor" de Even en la demo: escucha → piensa → habla, con respuestas de ejemplo.
-export function useEven(tareas: Tarea[], setTareas: Dispatch<SetStateAction<Tarea[]>>) {
+export function useEven(
+  tareas: Tarea[],
+  setTareas: Dispatch<SetStateAction<Tarea[]>>,
+  gastos: Gasto[],
+  setGastos: Dispatch<SetStateAction<Gasto[]>>,
+) {
   const [fase, setFase] = useState<Fase>("reposo");
   const [conversacion, setConversacion] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
@@ -72,14 +78,19 @@ export function useEven(tareas: Tarea[], setTareas: Dispatch<SetStateAction<Tare
 
       // 3. Hablando: la respuesta se escribe poco a poco.
       despues(() => {
-        const texto = responder(p, tareas);
+        const texto = responder(p, tareas, gastos);
+        if (p.tipo === "gasto" && p.gasto) {
+          const nuevo = p.gasto;
+          setGastos((gs) => [{ id: Date.now(), ...nuevo }, ...gs]);
+        }
         if (p.tipo === "agregar" && p.tarea) {
           const nueva = p.tarea;
           setTareas((ts) => [...ts, { id: Date.now(), titulo: nueva.titulo, dias: nueva.dias, hecha: false }]);
         }
         const id = siguienteId.current++;
         hablando.current = { id, texto };
-        setMensajes((m) => [...m, { id, deUsuario: false, texto: rapido ? texto : "" }]);
+        const grafico = p.tipo === "grafico" && gastos.length > 0;
+        setMensajes((m) => [...m, { id, deUsuario: false, texto: rapido ? texto : "", grafico }]);
         setFase("hablando");
         if (rapido) {
           setRespuesta(texto);
@@ -96,7 +107,7 @@ export function useEven(tareas: Tarea[], setTareas: Dispatch<SetStateAction<Tare
         despues(alTerminar, texto.length * MS_POR_LETRA + 500);
       }, MS_ESCUCHAR + 150 + MS_PENSAR);
     },
-    [tareas, setTareas],
+    [tareas, setTareas, gastos, setGastos],
   );
 
   // "Una pregunta": elige una pregunta de ejemplo distinta a la anterior.

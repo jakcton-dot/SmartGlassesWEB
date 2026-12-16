@@ -326,6 +326,21 @@ body {
   background: color-mix(in srgb, var(--s-hud) 30%, rgb(0 0 0 / 0.4));
 }
 
+/* Encabezados con degradado (como HeroBanner en Decor.kt). */
+.sim-banner {
+  background: linear-gradient(135deg, var(--s-banner-a), var(--s-banner-b));
+  transition: background 0.4s;
+}
+.sim-banner-circulo {
+  position: absolute;
+  border-radius: 999px;
+  background: white;
+}
+/* Fondo de las pantallas: un toque del color del encabezado arriba. */
+.sim-fondo {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--s-banner-a) 10%, var(--s-bg)) 0%, var(--s-bg) 40%);
+}
+
 /* El círculo de Even (como EvenOrb.kt). */
 .orbe {
   --orb: var(--s-primary);

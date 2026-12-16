@@ -6,6 +6,7 @@ export type ColorApp = "turquesa" | "azul" | "morado" | "naranja" | "rosa";
 export type ColorGafas = "verde" | "cian" | "blanco" | "ambar";
 export type TamGafas = "pequeno" | "mediano" | "grande";
 export type PosGafas = "arriba" | "centro" | "abajo";
+export type Encabezado = "app" | "oceano" | "atardecer" | "aurora" | "bosque" | "medianoche" | "dorado" | "grafito";
 
 export type Ajustes = {
   tema: Tema;
@@ -14,6 +15,7 @@ export type Ajustes = {
   gafasTam: TamGafas;
   gafasPos: PosGafas;
   voz: boolean; // true = "Voz + texto", false = "Solo texto"
+  encabezado: Encabezado;
 };
 
 export const ajustesIniciales: Ajustes = {
@@ -23,6 +25,7 @@ export const ajustesIniciales: Ajustes = {
   gafasTam: "mediano",
   gafasPos: "centro",
   voz: true,
+  encabezado: "app",
 };
 
 export const temas: { id: Tema; nombre: string }[] = [
@@ -57,6 +60,19 @@ export const posGafas: { id: PosGafas; nombre: string }[] = [
   { id: "arriba", nombre: "Arriba" },
   { id: "centro", nombre: "Centro" },
   { id: "abajo", nombre: "Abajo" },
+];
+
+// Degradados de los encabezados, igual que BannerTheme en Decor.kt.
+// null = usar el color de la app (y el mismo color oscurecido).
+export const encabezados: { id: Encabezado; nombre: string; a: string | null; b: string | null }[] = [
+  { id: "app", nombre: "Color de la app", a: null, b: null },
+  { id: "oceano", nombre: "Océano", a: "#1E88E5", b: "#00A896" },
+  { id: "atardecer", nombre: "Atardecer", a: "#FF7043", b: "#D81B60" },
+  { id: "aurora", nombre: "Aurora", a: "#26C6DA", b: "#7E57C2" },
+  { id: "bosque", nombre: "Bosque", a: "#43A047", b: "#00695C" },
+  { id: "medianoche", nombre: "Medianoche", a: "#3F51B5", b: "#141428" },
+  { id: "dorado", nombre: "Dorado", a: "#FFB300", b: "#E64A19" },
+  { id: "grafito", nombre: "Grafito", a: "#546E7A", b: "#1C2329" },
 ];
 
 // Colores de cada tema, igual que en Theme.kt.
@@ -111,7 +127,10 @@ export function variablesTema(a: Ajustes): Record<string, string> {
   const acento = coloresApp.find((c) => c.id === a.color) ?? coloresApp[0];
   const primary = a.tema === "claro" ? acento.claro : acento.oscuro;
   const hud = coloresGafas.find((c) => c.id === a.gafasColor)?.color ?? "#4DFF88";
+  const enc = encabezados.find((e) => e.id === a.encabezado) ?? encabezados[0];
   return {
+    "--s-banner-a": enc.a ?? primary,
+    "--s-banner-b": enc.b ?? `color-mix(in srgb, ${primary} 62%, black)`,
     "--s-bg": p.bg,
     "--s-on-bg": p.onBg,
     "--s-surface": p.surface,
@@ -164,9 +183,10 @@ export const opcionesFecha: { nombre: string; dias: number }[] = [
 
 export type Pregunta = {
   texto: string;
-  tipo: "pendientes" | "agregar" | "fija";
+  tipo: "pendientes" | "agregar" | "gasto" | "grafico" | "fija";
   respuesta?: string;
   tarea?: { titulo: string; dias: number; cuando: string };
+  gasto?: { monto: number; lugar: string; categoria: string };
 };
 
 export const preguntas: Pregunta[] = [
@@ -176,6 +196,12 @@ export const preguntas: Pregunta[] = [
     tipo: "agregar",
     tarea: { titulo: "Ensayo de sociales", dias: 4, cuando: "el viernes" },
   },
+  {
+    texto: "Gasté 12 mil en empanadas",
+    tipo: "gasto",
+    gasto: { monto: 12000, lugar: "Empanadas", categoria: "Comida" },
+  },
+  { texto: "Hazme un gráfico de mis gastos", tipo: "grafico" },
   { texto: "Abre YouTube", tipo: "fija", respuesta: "Listo, abriendo YouTube." },
   {
     texto: "Traduce «buenos días» al inglés",
@@ -185,7 +211,16 @@ export const preguntas: Pregunta[] = [
   { texto: "Pon una alarma a las 6", tipo: "fija", respuesta: "Hecho. Alarma puesta para las 6:00 a. m." },
 ];
 
-export function responder(p: Pregunta, tareas: Tarea[]): string {
+export function responder(p: Pregunta, tareas: Tarea[], gastos: Gasto[]): string {
+  if (p.tipo === "gasto" && p.gasto) {
+    const quedan = mesada - totalGastado(gastos) - p.gasto.monto;
+    return `Anotado: ${dinero(p.gasto.monto)} en ${p.gasto.lugar.toLowerCase()} (${p.gasto.categoria}). Te quedan ${dinero(quedan)} de tu mesada.`;
+  }
+  if (p.tipo === "grafico") {
+    if (gastos.length === 0) return "Todavía no tienes gastos para graficar.";
+    const [mayor] = porCategoria(gastos);
+    return `Aquí está en qué se te va la plata este mes. Lo que más gastas es ${mayor.categoria.toLowerCase()}: ${dinero(mayor.total)}.`;
+  }
   if (p.tipo === "pendientes") {
     const pendientes = tareas.filter((t) => !t.hecha);
     if (pendientes.length === 0) return "No tienes pendientes. ¡Bien hecho! 🎉";
@@ -204,6 +239,58 @@ export function responder(p: Pregunta, tareas: Tarea[]): string {
   }
   return p.respuesta ?? "Listo.";
 }
+
+// ---- Gastos (como ExpenseStore.kt) ----
+
+export type Gasto = { id: number; monto: number; lugar: string; categoria: string };
+
+// La mesada de ejemplo: llega el día 1 de cada mes.
+export const mesada = 200000;
+
+export const categorias: { nombre: string; icono: string; color: string }[] = [
+  { nombre: "Comida", icono: "🍔", color: "#FF8A65" },
+  { nombre: "Salidas", icono: "🎉", color: "#BA68C8" },
+  { nombre: "Transporte", icono: "🚌", color: "#4FC3F7" },
+  { nombre: "Colegio", icono: "🎒", color: "#FFD54F" },
+  { nombre: "Otros", icono: "📦", color: "#9E9E9E" },
+];
+
+export const categoria = (nombre: string) =>
+  categorias.find((c) => c.nombre === nombre) ?? categorias[categorias.length - 1];
+
+export const gastosIniciales: Gasto[] = [
+  { id: 1, monto: 9000, lugar: "Almuerzo en la cafetería", categoria: "Comida" },
+  { id: 2, monto: 5600, lugar: "Bus al colegio", categoria: "Transporte" },
+  { id: 3, monto: 18000, lugar: "Cine con amigos", categoria: "Salidas" },
+  { id: 4, monto: 7500, lugar: "Cuaderno", categoria: "Colegio" },
+];
+
+const pesos = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+/** 12000 → "$12.000" */
+export const dinero = (n: number) => (n < 0 ? "-$" : "$") + pesos.format(Math.abs(n));
+
+export const totalGastado = (gastos: Gasto[]) => gastos.reduce((s, g) => s + g.monto, 0);
+
+/** Total por categoría, de mayor a menor. */
+export function porCategoria(gastos: Gasto[]) {
+  const totales = new Map<string, number>();
+  for (const g of gastos) totales.set(g.categoria, (totales.get(g.categoria) ?? 0) + g.monto);
+  return [...totales.entries()]
+    .map(([nombre, total]) => ({ categoria: nombre, total, ...categoria(nombre) }))
+    .sort((a, b) => b.total - a.total);
+}
+
+// ---- Navegación en las gafas (como GlassesLink.kt) ----
+
+export type Flecha = "recto" | "derecha" | "izquierda" | "glorieta" | "llegada";
+
+export const ruta: { flecha: Flecha; distancia: string; texto: string }[] = [
+  { flecha: "recto", distancia: "350 m", texto: "Sigue recto por la Calle 50" },
+  { flecha: "derecha", distancia: "200 m", texto: "Gira a la derecha en la Carrera 70" },
+  { flecha: "glorieta", distancia: "120 m", texto: "En la glorieta, toma la segunda salida" },
+  { flecha: "izquierda", distancia: "80 m", texto: "Gira a la izquierda hacia la entrada" },
+  { flecha: "llegada", distancia: "", texto: "Llegaste a tu destino: Estadio" },
+];
 
 // Lo que la app de Android hace y la demo no (porque necesita el celular de verdad).
 export const soloEnLaApp = [

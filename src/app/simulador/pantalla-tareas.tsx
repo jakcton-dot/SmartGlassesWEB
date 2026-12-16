@@ -2,6 +2,12 @@
 
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
 import { opcionesFecha, textoFecha, type Tarea } from "./datos";
+import { BarraEncabezado, Encabezado } from "./encabezado";
+
+const fechaHoy = () => {
+  const t = new Date().toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" });
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 
 // Pestaña "Tareas": pendientes y terminadas (como TasksScreen.kt).
 export default function PantallaTareas({
@@ -30,11 +36,9 @@ export default function PantallaTareas({
   const eliminar = (id: number) => setTareas((ts) => ts.filter((t) => t.id !== id));
 
   const resumen =
-    pendientes.length === 0
-      ? "No tienes pendientes. 🎉"
-      : pendientes.length === 1
-        ? "Tienes 1 pendiente."
-        : `Tienes ${pendientes.length} pendientes.`;
+    pendientes.length === 0 ? "Todo al día" : pendientes.length === 1 ? "1 pendiente" : `${pendientes.length} pendientes`;
+  const total = tareas.length;
+  const hechas = terminadas.length;
 
   const tarjeta = (t: Tarea) => {
     const fecha = textoFecha(t.dias);
@@ -104,9 +108,22 @@ export default function PantallaTareas({
   };
 
   return (
-    <div className="sim-scroll flex h-full flex-col overflow-y-auto px-4 pt-3 pb-4">
-      <p className="text-xl font-bold">Tareas</p>
-      <p className="sim-muted mb-3 text-xs">{resumen}</p>
+    <div className="sim-scroll sim-fondo flex h-full flex-col overflow-y-auto px-3 pt-2 pb-4">
+      <div className="mb-3">
+        <Encabezado titulo="Tareas" antetitulo={fechaHoy()} subtitulo={resumen}>
+          {total > 0 && (
+            <>
+              <div className="mt-3 flex text-[10px] text-white">
+                <span>
+                  {hechas} de {total} completadas
+                </span>
+                <span className="ml-auto text-white/80">{Math.round((hechas / total) * 100)} %</span>
+              </div>
+              <BarraEncabezado avance={hechas / total} />
+            </>
+          )}
+        </Encabezado>
+      </div>
 
       <form onSubmit={agregar} className="mb-2 flex gap-2">
         <input

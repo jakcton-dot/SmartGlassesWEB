@@ -1,16 +1,26 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { ajustesIniciales, tareasIniciales, variablesTema, type Ajustes, type Tarea } from "./datos";
+import {
+  ajustesIniciales,
+  gastosIniciales,
+  tareasIniciales,
+  variablesTema,
+  type Ajustes,
+  type Gasto,
+  type Tarea,
+} from "./datos";
 import { useEven } from "./usar-even";
 import PantallaEven from "./pantalla-even";
 import PantallaTareas from "./pantalla-tareas";
 import PantallaGafas from "./pantalla-gafas";
+import PantallaGastos from "./pantalla-gastos";
 import PantallaAjustes from "./pantalla-ajustes";
 
 const pestanas = [
   { icono: "✦", nombre: "Even" },
   { icono: "☑", nombre: "Tareas" },
+  { icono: "💰", nombre: "Gastos" },
   { icono: "👓", nombre: "Gafas" },
   { icono: "⚙", nombre: "Ajustes" },
 ];
@@ -21,7 +31,9 @@ export default function Simulador() {
   const [pestana, setPestana] = useState(0);
   const [ajustes, setAjustes] = useState<Ajustes>(ajustesIniciales);
   const [tareas, setTareas] = useState<Tarea[]>(tareasIniciales);
-  const even = useEven(tareas, setTareas);
+  const [gastos, setGastos] = useState<Gasto[]>(gastosIniciales);
+  const even = useEven(tareas, setTareas, gastos, setGastos);
+  const GAFAS = 3;
 
   const cambiar = (cambio: Partial<Ajustes>) => setAjustes((a) => ({ ...a, ...cambio }));
   const cambiarVoz = () => cambiar({ voz: !ajustes.voz });
@@ -41,7 +53,7 @@ export default function Simulador() {
           {/* Barra de estado */}
           <div
             className={`flex items-center justify-between px-6 pt-2.5 pb-1 text-[11px] font-semibold ${
-              pestana === 2 ? "absolute inset-x-0 top-0 z-20 text-white" : ""
+              pestana === GAFAS ? "absolute inset-x-0 top-0 z-20 text-white" : ""
             }`}
           >
             <span>9:41</span>
@@ -51,10 +63,11 @@ export default function Simulador() {
 
           {/* Pantalla de la pestaña elegida */}
           <div className="min-h-0 flex-1">
-            {pestana === 0 && <PantallaEven even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
+            {pestana === 0 && <PantallaEven even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} gastos={gastos} />}
             {pestana === 1 && <PantallaTareas tareas={tareas} setTareas={setTareas} />}
-            {pestana === 2 && <PantallaGafas even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
-            {pestana === 3 && <PantallaAjustes ajustes={ajustes} cambiar={cambiar} />}
+            {pestana === 2 && <PantallaGastos gastos={gastos} setGastos={setGastos} />}
+            {pestana === GAFAS && <PantallaGafas even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
+            {pestana === 4 && <PantallaAjustes ajustes={ajustes} cambiar={cambiar} />}
           </div>
 
           {/* Barra de pestañas de abajo */}
@@ -67,17 +80,17 @@ export default function Simulador() {
                   type="button"
                   onClick={() => setPestana(i)}
                   aria-current={activa ? "page" : undefined}
-                  className="flex w-16 flex-col items-center gap-1"
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
                 >
                   <span
-                    className={`flex h-7 w-12 items-center justify-center rounded-full text-sm transition ${
+                    className={`flex h-7 w-11 items-center justify-center rounded-full text-sm transition ${
                       activa ? "sim-nav-activa" : ""
                     }`}
                     aria-hidden
                   >
                     {p.icono}
                   </span>
-                  <span className={`text-[11px] ${activa ? "font-semibold" : "sim-muted"}`}>{p.nombre}</span>
+                  <span className={`text-[10px] ${activa ? "font-semibold" : "sim-muted"}`}>{p.nombre}</span>
                 </button>
               );
             })}

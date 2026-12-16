@@ -1,8 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Encabezado } from "./encabezado";
 import {
   coloresApp,
+  encabezados,
   coloresGafas,
   posGafas,
   soloEnLaApp,
@@ -21,11 +23,8 @@ export default function PantallaAjustes({
 }) {
   const oscuro = ajustes.tema !== "claro";
   return (
-    <div className="sim-scroll flex h-full flex-col gap-3 overflow-y-auto px-4 pt-3 pb-4">
-      <div>
-        <p className="text-xl font-bold">Ajustes</p>
-        <p className="sim-muted text-xs">SmartGlasses AI · Prototipo 1 · Even</p>
-      </div>
+    <div className="sim-scroll sim-fondo flex h-full flex-col gap-3 overflow-y-auto px-3 pt-2 pb-4">
+      <Encabezado titulo="Ajustes" subtitulo="Personaliza a Even y la app" />
 
       <Tarjeta titulo="🎨 APARIENCIA">
         <p className="text-sm">Tema</p>
@@ -42,6 +41,29 @@ export default function PantallaAjustes({
             </button>
           ))}
         </div>
+        <p className="text-sm">Encabezados</p>
+        <div className="flex flex-wrap gap-2">
+          {encabezados.map((e) => {
+            const activo = ajustes.encabezado === e.id;
+            return (
+              <button
+                key={e.id}
+                type="button"
+                onClick={() => cambiar({ encabezado: e.id })}
+                aria-label={e.nombre}
+                aria-pressed={activo}
+                title={e.nombre}
+                className={`h-7 w-7 rounded-full transition ${activo ? "sim-punto-activo" : ""}`}
+                style={{
+                  background: `linear-gradient(135deg, ${e.a ?? "var(--s-primary)"}, ${e.b ?? "color-mix(in srgb, var(--s-primary) 62%, black)"})`,
+                }}
+              />
+            );
+          })}
+        </div>
+        <p className="sim-muted -mt-1 text-[11px]">
+          {encabezados.find((e) => e.id === ajustes.encabezado)?.nombre}
+        </p>
         <p className="text-sm">Color de la app</p>
         <div className="flex gap-2.5">
           {coloresApp.map((c) => (

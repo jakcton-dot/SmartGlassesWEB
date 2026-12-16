@@ -265,7 +265,7 @@ export default function Home() {
               <Titulo etiqueta="Pruébala aquí">Usa Even sin instalar nada</Titulo>
               <p className="mb-6 text-lg leading-relaxed text-muted" {...aparecer(1)}>
                 Este celular recrea la app de Android. Toca las pestañas, pregúntale algo a Even,
-                agrega tus tareas y cambia los colores de las gafas.
+                anota tus tareas y gastos, y pídele que te guíe hasta el estadio.
               </p>
               <span
                 className="mb-8 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted"
@@ -277,8 +277,9 @@ export default function Home() {
               <ul className="flex flex-col gap-3 text-muted" {...aparecer(3)}>
                 <li>✦ <span className="text-foreground">Even:</span> toca una pregunta de ejemplo.</li>
                 <li>☑ <span className="text-foreground">Tareas:</span> agrega, tacha y ponles fecha.</li>
-                <li>👓 <span className="text-foreground">Gafas:</span> mira la respuesta en el cristal.</li>
-                <li>⚙ <span className="text-foreground">Ajustes:</span> cambia el tema y los colores.</li>
+                <li>💰 <span className="text-foreground">Gastos:</span> mira cuánto te queda de la mesada.</li>
+                <li>👓 <span className="text-foreground">Gafas:</span> respuestas y navegación en el cristal.</li>
+                <li>⚙ <span className="text-foreground">Ajustes:</span> cambia el tema, los colores y los encabezados.</li>
               </ul>
             </div>
             <div {...aparecer(2)}>
