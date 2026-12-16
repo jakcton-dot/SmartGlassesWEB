@@ -17,6 +17,8 @@ export default function Logo({
       alt={decorativo ? "" : "Logo de SmartGlasses AI"}
       width={tam}
       height={tam}
+      // Es un SVG: se sirve tal cual (Vercel no "optimiza" SVG y lo dejaría roto).
+      unoptimized
       className={`shrink-0 rounded-[22%] ring-1 ring-white/10 ${className}`}
     />
   );
