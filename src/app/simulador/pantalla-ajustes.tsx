@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Encabezado } from "./encabezado";
 import Logo from "../logo";
+import type { Nube } from "./simulador";
 import {
   coloresApp,
   encabezados,
@@ -11,6 +12,7 @@ import {
   soloEnLaApp,
   tamGafas,
   temas,
+  voces,
   type Ajustes,
 } from "./datos";
 
@@ -18,14 +20,58 @@ import {
 export default function PantallaAjustes({
   ajustes,
   cambiar,
+  nube,
 }: {
   ajustes: Ajustes;
   cambiar: (cambio: Partial<Ajustes>) => void;
+  nube: Nube;
 }) {
+  const voz = voces.find((v) => v.id === ajustes.vozFavorita) ?? voces[0];
   const oscuro = ajustes.tema !== "claro";
   return (
     <div className="sim-scroll sim-fondo flex h-full flex-col gap-3 overflow-y-auto px-3 pt-2 pb-4">
       <Encabezado titulo="Ajustes" subtitulo="Personaliza a Even y la app" />
+
+      {/* ¿Se guardan en tu cuenta? */}
+      {nube === "demo" ? (
+        <a href="/sign-in" className="sim-card flex items-center gap-2 px-3 py-2.5 text-xs">
+          <span aria-hidden>🔒</span>
+          <span className="flex-1">
+            <span className="block font-semibold">Guarda tus ajustes</span>
+            <span className="sim-muted">Entra con tu cuenta y quedan guardados.</span>
+          </span>
+          <span className="sim-primary-text font-semibold">Entrar</span>
+        </a>
+      ) : (
+        <p className="sim-card flex items-center gap-2 px-3 py-2 text-xs" role="status">
+          <span aria-hidden>{nube === "error" ? "⚠️" : "☁️"}</span>
+          {nube === "guardando"
+            ? "Guardando…"
+            : nube === "error"
+              ? "No se pudo guardar. Intenta de nuevo."
+              : "Guardado en tu cuenta"}
+        </p>
+      )}
+
+      <Tarjeta titulo="🗣 VOZ DE EVEN">
+        <p className="text-sm">Tu voz favorita</p>
+        <div className="flex flex-wrap gap-1.5">
+          {voces.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              aria-pressed={ajustes.vozFavorita === v.id}
+              onClick={() => cambiar({ vozFavorita: v.id })}
+              className="sim-chip px-2.5 py-1 text-xs"
+            >
+              {v.nombre}
+            </button>
+          ))}
+        </div>
+        <p className="sim-muted text-[11px]">
+          {voz.nombre}: {voz.como}. En la app de Android, Even te habla con esta voz.
+        </p>
+      </Tarjeta>
 
       <Tarjeta titulo="🎨 APARIENCIA">
         <p className="text-sm">Tema</p>

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
+import { guardarAjustes, leerAjustes } from "./acciones";
 import {
   ajustesIniciales,
   gastosIniciales,
@@ -16,6 +18,8 @@ import PantallaTareas from "./pantalla-tareas";
 import PantallaGafas from "./pantalla-gafas";
 import PantallaGastos from "./pantalla-gastos";
 import PantallaAjustes from "./pantalla-ajustes";
+
+export type Nube = "demo" | "guardando" | "guardado" | "error";
 
 const pestanas = [
   { icono: "✦", nombre: "Even" },
@@ -35,7 +39,50 @@ export default function Simulador() {
   const even = useEven(tareas, setTareas, gastos, setGastos);
   const GAFAS = 3;
 
-  const cambiar = (cambio: Partial<Ajustes>) => setAjustes((a) => ({ ...a, ...cambio }));
+  // ---- Ajustes guardados en tu cuenta (Supabase) ----
+  // Sin sesión: el simulador es una demo y no guarda nada.
+  const { user, loading } = useAuth();
+  const [nube, setNube] = useState<Nube>("demo");
+  const timer = useRef<number | undefined>(undefined);
+  // Los ajustes más nuevos, aunque cambies varias cosas muy rápido.
+  const ultimos = useRef<Ajustes>(ajustesIniciales);
+  const userId = user?.id;
+
+  // Al entrar con tu cuenta, trae tus ajustes guardados.
+  useEffect(() => {
+    if (loading || !userId) return;
+    let vigente = true;
+    leerAjustes()
+      .then((guardados) => {
+        if (!vigente) return;
+        if (guardados) {
+          ultimos.current = guardados;
+          setAjustes(guardados);
+        }
+        setNube("guardado");
+      })
+      .catch(() => vigente && setNube("error"));
+    return () => {
+      vigente = false;
+    };
+  }, [loading, userId]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const cambiar = (cambio: Partial<Ajustes>) => {
+    const nuevos = { ...ultimos.current, ...cambio };
+    ultimos.current = nuevos;
+    setAjustes(nuevos);
+    if (!userId) return;
+    // Espera un momento por si sigues tocando, y guarda una sola vez.
+    setNube("guardando");
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      guardarAjustes(nuevos)
+        .then((ok) => setNube(ok ? "guardado" : "error"))
+        .catch(() => setNube("error"));
+    }, 700);
+  };
   const cambiarVoz = () => cambiar({ voz: !ajustes.voz });
 
   return (
@@ -67,7 +114,7 @@ export default function Simulador() {
             {pestana === 1 && <PantallaTareas tareas={tareas} setTareas={setTareas} />}
             {pestana === 2 && <PantallaGastos gastos={gastos} setGastos={setGastos} />}
             {pestana === GAFAS && <PantallaGafas even={even} ajustes={ajustes} cambiarVoz={cambiarVoz} />}
-            {pestana === 4 && <PantallaAjustes ajustes={ajustes} cambiar={cambiar} />}
+            {pestana === 4 && <PantallaAjustes ajustes={ajustes} cambiar={cambiar} nube={userId ? nube : "demo"} />}
           </div>
 
           {/* Barra de pestañas de abajo */}

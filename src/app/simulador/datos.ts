@@ -6,6 +6,16 @@ export type ColorApp = "turquesa" | "azul" | "morado" | "naranja" | "rosa";
 export type ColorGafas = "verde" | "cian" | "blanco" | "ambar";
 export type TamGafas = "pequeno" | "mediano" | "grande";
 export type PosGafas = "arriba" | "centro" | "abajo";
+export type VozFavorita =
+  | "celular"
+  | "despina"
+  | "kore"
+  | "erinome"
+  | "gacrux"
+  | "achernar"
+  | "sulafat"
+  | "vindemiatrix"
+  | "leda";
 export type Encabezado = "app" | "oceano" | "atardecer" | "aurora" | "bosque" | "medianoche" | "dorado" | "grafito";
 
 export type Ajustes = {
@@ -15,6 +25,7 @@ export type Ajustes = {
   gafasTam: TamGafas;
   gafasPos: PosGafas;
   voz: boolean; // true = "Voz + texto", false = "Solo texto"
+  vozFavorita: VozFavorita;
   encabezado: Encabezado;
 };
 
@@ -25,8 +36,22 @@ export const ajustesIniciales: Ajustes = {
   gafasTam: "mediano",
   gafasPos: "centro",
   voz: true,
+  vozFavorita: "despina",
   encabezado: "app",
 };
+
+// Voces de Even, igual que en la app de Android (GeminiVoice.kt).
+export const voces: { id: VozFavorita; nombre: string; como: string }[] = [
+  { id: "despina", nombre: "Despina", como: "suave y serena" },
+  { id: "kore", nombre: "Kore", como: "firme y segura" },
+  { id: "erinome", nombre: "Erinome", como: "clara y precisa" },
+  { id: "gacrux", nombre: "Gacrux", como: "madura y tranquila" },
+  { id: "achernar", nombre: "Achernar", como: "suave y cercana" },
+  { id: "sulafat", nombre: "Sulafat", como: "cálida" },
+  { id: "vindemiatrix", nombre: "Vindemiatrix", como: "amable y pausada" },
+  { id: "leda", nombre: "Leda", como: "joven" },
+  { id: "celular", nombre: "Voz del celular", como: "la del motor de tu teléfono" },
+];
 
 export const temas: { id: Tema; nombre: string }[] = [
   { id: "claro", nombre: "Claro" },
