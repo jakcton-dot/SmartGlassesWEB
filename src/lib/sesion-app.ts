@@ -54,3 +54,17 @@ export async function borrarLlaveApp(req: Request): Promise<void> {
   if (!db || !token) return;
   await db.from("app_sesiones").delete().eq("token_hash", huella(token));
 }
+
+/** ¿Tienes la app conectada? Y cuándo se sincronizó por última vez (de todos tus celulares). */
+export async function estadoCelular(userId: string): Promise<{ conectado: boolean; ultimo: string | null }> {
+  const db = supabase();
+  if (!db) return { conectado: false, ultimo: null };
+  const { data } = await db
+    .from("app_sesiones")
+    .select("ultimo_uso")
+    .eq("user_id", userId)
+    .order("ultimo_uso", { ascending: false })
+    .limit(1);
+  const fila = data?.[0] as { ultimo_uso: string } | undefined;
+  return { conectado: Boolean(fila), ultimo: fila?.ultimo_uso ?? null };
+}

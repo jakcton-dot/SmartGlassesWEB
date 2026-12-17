@@ -2,7 +2,7 @@
 
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 
-// Botón de arriba: "Entrar" si no has iniciado sesión, o "Mi cuenta" con tu nombre.
+// Botón de arriba: "Entrar" si no has iniciado sesión, o "Mi espacio" si ya entraste.
 export default function BotonCuenta() {
   const { user, loading } = useAuth();
   const clase =
@@ -11,8 +11,8 @@ export default function BotonCuenta() {
   if (loading) return <span className="h-9 w-24 rounded-full bg-card" aria-hidden />;
   if (user)
     return (
-      <a href="/mi-cuenta" className={clase}>
-        {user.firstName ? `Hola, ${user.firstName}` : "Mi cuenta"}
+      <a href="/mi-espacio" className={clase}>
+        Mi espacio
       </a>
     );
   return (

@@ -8,6 +8,7 @@ import {
   mesada,
   porCategoria,
   totalGastado,
+  type BuscarCategoria,
   type Gasto,
 } from "./datos";
 import { BarraEncabezado, Encabezado } from "./encabezado";
@@ -177,8 +178,16 @@ export default function PantallaGastos({
 }
 
 // Gráfico de pastel dibujado a mano (como PieChart en Charts.kt).
-export function GraficoPastel({ gastos }: { gastos: Gasto[] }) {
-  const grupos = porCategoria(gastos);
+export function GraficoPastel({
+  gastos,
+  buscar,
+  grande = false,
+}: {
+  gastos: { monto: number; categoria: string }[];
+  buscar?: BuscarCategoria;
+  grande?: boolean;
+}) {
+  const grupos = porCategoria(gastos, buscar);
   const total = totalGastado(gastos) || 1;
   // Cada categoría ocupa una tajada: desde donde terminó la anterior hasta su parte del total.
   const partes = grupos.map((g, i) => {
@@ -190,10 +199,10 @@ export function GraficoPastel({ gastos }: { gastos: Gasto[] }) {
       <div
         role="img"
         aria-label={`Gráfico de pastel: ${grupos.map((g) => `${g.categoria} ${dinero(g.total)}`).join(", ")}`}
-        className="h-20 w-20 shrink-0 rounded-full"
+        className={`${grande ? "h-32 w-32" : "h-20 w-20"} shrink-0 rounded-full`}
         style={{ background: `conic-gradient(${partes.join(", ")})` }}
       />
-      <ul className="flex min-w-0 flex-col gap-0.5 text-[11px]">
+      <ul className={`flex min-w-0 flex-col gap-0.5 ${grande ? "flex-1 gap-1.5 text-sm" : "text-[11px]"}`}>
         {grupos.map((g) => (
           <li key={g.categoria} className="flex items-center gap-1.5">
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: g.color }} aria-hidden />

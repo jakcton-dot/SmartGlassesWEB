@@ -11,6 +11,7 @@ import {
   type Gasto,
   type Tarea,
 } from "@/lib/datos";
+import { estadoCelular } from "@/lib/sesion-app";
 
 // Todo se lee y se escribe desde el servidor, siempre con el id de quien inició sesión.
 
@@ -20,10 +21,13 @@ async function usuario() {
   return user.id;
 }
 
-export async function misDatos(): Promise<{ tareas: Tarea[]; gastos: Gasto[] }> {
+export type EstadoApp = { conectado: boolean; ultimo: string | null };
+
+/** Lo último de tu cuenta: tareas, gastos y si tu celular está conectado. */
+export async function misDatos(): Promise<{ tareas: Tarea[]; gastos: Gasto[]; app: EstadoApp }> {
   const id = await usuario();
-  const [tareas, gastos] = await Promise.all([listarTareas(id), listarGastos(id)]);
-  return { tareas, gastos };
+  const [tareas, gastos, app] = await Promise.all([listarTareas(id), listarGastos(id), estadoCelular(id)]);
+  return { tareas, gastos, app };
 }
 
 export async function guardarTareaWeb(t: Partial<Tarea> & { id: string }): Promise<{ tarea?: Tarea; error?: string }> {

@@ -40,31 +40,17 @@ export default function MiCuenta() {
         </Suspense>
 
         <div className="mt-14 rounded-3xl border border-border bg-card/40 p-8 md:p-10">
-          <p className="mb-3 text-xl font-medium">👓 Tu espacio de Even</p>
+          <p className="mb-3 text-xl font-medium">👓 Mi espacio</p>
           <p className="leading-relaxed text-muted">
-            Ya tienes tu cuenta. Muy pronto aquí vas a armar tu propia vista de gafas (tema, tamaño, posición
-            y color del texto), elegir tu voz favorita de Even y dejar ideas para mejorar la app. Todo
-            quedará guardado en tu cuenta.
+            Tus tareas, gastos, ajustes e ideas, los mismos de tu app de Android: si cambias algo aquí, también
+            cambia en la app (y al revés). Para conectarla, abre la app, ve a Ajustes → Cuenta y toca
+            «Iniciar sesión con Google».
           </p>
           <Link
-            href="/#prueba"
+            href="/mi-espacio"
             className="mt-8 inline-flex rounded-full bg-accent px-6 py-3 font-medium text-night transition hover:bg-accent-soft"
           >
-            Probar el simulador mientras tanto
-          </Link>
-        </div>
-
-        <div className="mt-6 rounded-3xl border border-border bg-card/40 p-8 md:p-10">
-          <p className="mb-3 text-xl font-medium">Mis tareas y gastos</p>
-          <p className="leading-relaxed text-muted">
-            Los mismos de tu app de Android: si cambias algo aquí, también cambia en la app (y al revés).
-            Para conectarla, abre la app, ve a Ajustes → Cuenta y toca «Iniciar sesión con Google».
-          </p>
-          <Link
-            href="/mis-datos"
-            className="mt-8 inline-flex rounded-full bg-accent px-6 py-3 font-medium text-night transition hover:bg-accent-soft"
-          >
-            Ver mis tareas y gastos
+            Ir a Mi espacio
           </Link>
         </div>
       </section>

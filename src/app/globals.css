@@ -407,3 +407,25 @@ body {
   .orbe-pensando .orbe-arco { animation: none; }
   .orbe, .orbe-nucleo, .sim { transition: none; }
 }
+
+/* ---- Mi espacio: la página usa los colores de tus ajustes, como la app ---- */
+.mi-espacio {
+  background-color: var(--s-bg);
+  color: var(--s-on-bg);
+  /* Lo que usa los colores de la página (como el buzón) también toma los de tus ajustes. */
+  --background: var(--s-bg);
+  --foreground: var(--s-on-surface);
+  --muted: var(--s-on-surface-variant);
+  --card: var(--s-surface);
+  --border: var(--s-outline-variant);
+  --accent: var(--s-primary);
+  --accent-soft: color-mix(in srgb, var(--s-primary) 75%, white);
+  --night: var(--s-on-primary);
+}
+/* La pantalla de Ajustes del simulador, sin su marco de celular. */
+.mi-espacio-ajustes > div {
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  background: none;
+}

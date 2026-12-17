@@ -294,14 +294,17 @@ const pesos = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
 /** 12000 → "$12.000" */
 export const dinero = (n: number) => (n < 0 ? "-$" : "$") + pesos.format(Math.abs(n));
 
-export const totalGastado = (gastos: Gasto[]) => gastos.reduce((s, g) => s + g.monto, 0);
+type ConMonto = { monto: number; categoria: string };
+export type BuscarCategoria = (nombre: string) => { icono: string; color: string };
+
+export const totalGastado = (gastos: ConMonto[]) => gastos.reduce((s, g) => s + g.monto, 0);
 
 /** Total por categoría, de mayor a menor. */
-export function porCategoria(gastos: Gasto[]) {
+export function porCategoria(gastos: ConMonto[], buscar: BuscarCategoria = categoria) {
   const totales = new Map<string, number>();
   for (const g of gastos) totales.set(g.categoria, (totales.get(g.categoria) ?? 0) + g.monto);
   return [...totales.entries()]
-    .map(([nombre, total]) => ({ categoria: nombre, total, ...categoria(nombre) }))
+    .map(([nombre, total]) => ({ ...buscar(nombre), categoria: nombre, total }))
     .sort((a, b) => b.total - a.total);
 }
 
