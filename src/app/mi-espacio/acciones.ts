@@ -2,12 +2,15 @@
 
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import {
+  cambiarConversacion,
   guardarGasto,
   guardarTarea,
   limpiarGasto,
   limpiarTarea,
+  listarConversaciones,
   listarGastos,
   listarTareas,
+  type Conversacion,
   type Gasto,
   type Tarea,
 } from "@/lib/datos";
@@ -23,11 +26,42 @@ async function usuario() {
 
 export type EstadoApp = { conectado: boolean; ultimo: string | null };
 
-/** Lo último de tu cuenta: tareas, gastos y si tu celular está conectado. */
-export async function misDatos(): Promise<{ tareas: Tarea[]; gastos: Gasto[]; app: EstadoApp }> {
+/** Lo último de tu cuenta: tareas, gastos, conversaciones guardadas y si tu celular está conectado. */
+export async function misDatos(): Promise<{
+  tareas: Tarea[];
+  gastos: Gasto[];
+  conversaciones: Conversacion[];
+  app: EstadoApp;
+}> {
   const id = await usuario();
-  const [tareas, gastos, app] = await Promise.all([listarTareas(id), listarGastos(id), estadoCelular(id)]);
-  return { tareas, gastos, app };
+  const [tareas, gastos, conversaciones, app] = await Promise.all([
+    listarTareas(id),
+    listarGastos(id),
+    listarConversaciones(id),
+    estadoCelular(id),
+  ]);
+  return { tareas, gastos, conversaciones, app };
+}
+
+/** Cambia el nombre de una conversación guardada (también cambia en la app). */
+export async function renombrarConversacionWeb(id: string, titulo: string): Promise<{ conversacion?: Conversacion; error?: string }> {
+  const nombre = titulo.trim().slice(0, 120);
+  if (!nombre) return { error: "Escribe un nombre." };
+  try {
+    return { conversacion: await cambiarConversacion(await usuario(), String(id), { titulo: nombre }) };
+  } catch {
+    return { error: "No se pudo guardar. Intenta de nuevo." };
+  }
+}
+
+/** Borra una conversación guardada (también se borra de la app). */
+export async function borrarConversacionWeb(id: string): Promise<{ ok?: true; error?: string }> {
+  try {
+    await cambiarConversacion(await usuario(), String(id), { borrada: true });
+    return { ok: true };
+  } catch {
+    return { error: "No se pudo borrar. Intenta de nuevo." };
+  }
 }
 
 export async function guardarTareaWeb(t: Partial<Tarea> & { id: string }): Promise<{ tarea?: Tarea; error?: string }> {

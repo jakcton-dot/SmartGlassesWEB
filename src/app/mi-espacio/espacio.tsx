@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type CSSProperties } from "react";
-import type { Gasto, Tarea } from "@/lib/datos";
+import type { Conversacion, Gasto, Tarea } from "@/lib/datos";
 import Buzon from "../buzon/buzon";
 import Logo from "../logo";
 import { guardarAjustes } from "../simulador/acciones";
@@ -12,6 +12,7 @@ import PantallaAjustes from "../simulador/pantalla-ajustes";
 import type { Nube } from "../simulador/simulador";
 import { misDatos, type EstadoApp } from "./acciones";
 import { useHoy } from "./comun";
+import PestanaConversaciones from "./conversaciones";
 import { Icono, IconoEnCirculo } from "./icono";
 import PestanaGastos, { resumenMes } from "./gastos";
 import PestanaTareas from "./tareas";
@@ -22,6 +23,7 @@ import PestanaTareas from "./tareas";
 const pestanas = [
   { id: "tareas", nombre: "Tareas", icono: "tareas" },
   { id: "gastos", nombre: "Gastos", icono: "gastos" },
+  { id: "conversaciones", nombre: "Conversaciones", icono: "conversaciones" },
   { id: "ajustes", nombre: "Ajustes", icono: "ajustes" },
   { id: "ideas", nombre: "Ideas", icono: "ideas" },
 ] as const;
@@ -40,12 +42,14 @@ export default function Espacio({
   nombre,
   tareasIniciales,
   gastosIniciales,
+  conversacionesIniciales,
   ajustesGuardados,
   appInicial,
 }: {
   nombre: string | null;
   tareasIniciales: Tarea[];
   gastosIniciales: Gasto[];
+  conversacionesIniciales: Conversacion[];
   ajustesGuardados: Ajustes | null;
   appInicial: EstadoApp;
 }) {
@@ -53,6 +57,7 @@ export default function Espacio({
   const [pestana, setPestana] = useState<Pestana>("tareas");
   const [tareas, setTareas] = useState(tareasIniciales);
   const [gastos, setGastos] = useState(gastosIniciales);
+  const [conversaciones, setConversaciones] = useState(conversacionesIniciales);
   const [app, setApp] = useState(appInicial);
   const [aviso, setAviso] = useState<string | null>(null);
   const [trayendo, empezar] = useTransition();
@@ -88,6 +93,7 @@ export default function Espacio({
         const d = await misDatos();
         setTareas(d.tareas);
         setGastos(d.gastos);
+        setConversaciones(d.conversaciones);
         setApp(d.app);
         avisar("Al día con la app");
       } catch {
@@ -165,6 +171,9 @@ export default function Espacio({
         <div className="mt-4 flex-1">
           {pestana === "tareas" && <PestanaTareas tareas={tareas} setTareas={setTareas} />}
           {pestana === "gastos" && <PestanaGastos gastos={gastos} setGastos={setGastos} />}
+          {pestana === "conversaciones" && (
+            <PestanaConversaciones conversaciones={conversaciones} setConversaciones={setConversaciones} />
+          )}
           {pestana === "ajustes" && (
             <div className="flex flex-col gap-3">
               <TarjetaApp app={app} />

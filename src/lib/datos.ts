@@ -30,6 +30,23 @@ export type Gasto = {
   borrada: boolean;
 };
 
+/** Una conversación con Even que guardaste a propósito en la app. */
+export type Mensaje = { de_usuario: boolean; texto: string };
+export type Origen = "voz" | "app" | "gafas";
+export type Conversacion = {
+  id: string;
+  titulo: string;
+  guardada_en: string;
+  origen: Origen;
+  mensajes: Mensaje[];
+  actualizada: string;
+  borrada: boolean;
+};
+
+const COLS_CONVERSACION = "id, titulo, guardada_en, origen, mensajes, actualizada, borrada";
+const MAX_MENSAJES = 500;
+const MAX_TEXTO_MENSAJE = 8000;
+
 const COLS_TAREA = "id, titulo, notas, fecha, hecha, hecha_en, creada, actualizada, borrada";
 const COLS_GASTO = "id, monto, lugar, categoria, nota, fecha, ingreso, creada, actualizada, borrada";
 
@@ -62,6 +79,34 @@ export async function listarGastos(userId: string, conBorrados = false): Promise
   if (!conBorrados) q = q.eq("borrada", false);
   const { data } = await q.order("fecha", { ascending: false }).order("creada", { ascending: false }).limit(5000);
   return (data ?? []) as Gasto[];
+}
+
+/** Tus conversaciones guardadas, las más recientes primero. */
+export async function listarConversaciones(userId: string, conBorradas = false): Promise<Conversacion[]> {
+  const db = supabase();
+  if (!db) return [];
+  let q = db.from("conversaciones").select(COLS_CONVERSACION).eq("user_id", userId);
+  if (!conBorradas) q = q.eq("borrada", false);
+  const { data } = await q.order("guardada_en", { ascending: false }).limit(500);
+  return (data ?? []) as Conversacion[];
+}
+
+export function limpiarConversacion(c: Record<string, unknown>): Conversacion | null {
+  if (!idValido(c.id)) return null;
+  const actualizada = momento(c.actualizada) ?? new Date().toISOString();
+  const mensajes = (Array.isArray(c.mensajes) ? c.mensajes.slice(0, MAX_MENSAJES) : [])
+    .filter((m): m is Record<string, unknown> => typeof m === "object" && m !== null)
+    .map((m) => ({ de_usuario: Boolean(m.de_usuario), texto: texto(m.texto, MAX_TEXTO_MENSAJE) }));
+  const origen = (["voz", "app", "gafas"] as const).find((o) => o === c.origen) ?? "app";
+  return {
+    id: c.id,
+    titulo: texto(c.titulo, 120),
+    guardada_en: momento(c.guardada_en) ?? actualizada,
+    origen,
+    mensajes,
+    actualizada,
+    borrada: Boolean(c.borrada),
+  };
 }
 
 /** Limpia una tarea que llega de afuera (app o web). Devuelve null si no sirve. */
@@ -105,7 +150,7 @@ export function limpiarGasto(g: Record<string, unknown>): Gasto | null {
  * Devuelve cuántas filas se guardaron.
  */
 async function juntar<T extends { id: string; actualizada: string }>(
-  tabla: "tareas" | "gastos",
+  tabla: "tareas" | "gastos" | "conversaciones",
   userId: string,
   llegan: T[],
 ): Promise<number> {
@@ -132,6 +177,36 @@ export async function juntarTareas(userId: string, llegan: Tarea[]) {
 
 export async function juntarGastos(userId: string, llegan: Gasto[]) {
   return juntar("gastos", userId, llegan);
+}
+
+export async function juntarConversaciones(userId: string, llegan: Conversacion[]) {
+  // Si ya está borrada en la web, no se vuelven a guardar sus mensajes.
+  return juntar(
+    "conversaciones",
+    userId,
+    llegan.map((c) => (c.borrada ? { ...c, mensajes: [] } : c)),
+  );
+}
+
+/** Cambia el nombre o borra una conversación desde la web. Devuelve la versión guardada. */
+export async function cambiarConversacion(userId: string, id: string, cambio: { titulo?: string; borrada?: true }) {
+  const db = supabase();
+  if (!db) throw new Error("Sin conexión a los datos");
+  const fila: Record<string, unknown> = { actualizada: new Date().toISOString() };
+  if (cambio.titulo !== undefined) fila.titulo = texto(cambio.titulo, 120);
+  if (cambio.borrada) {
+    fila.borrada = true;
+    fila.mensajes = []; // al borrarla, los mensajes no se quedan guardados
+  }
+  const { data, error } = await db
+    .from("conversaciones")
+    .update(fila)
+    .eq("user_id", userId)
+    .eq("id", id)
+    .select(COLS_CONVERSACION)
+    .single();
+  if (error || !data) throw new Error(error?.message ?? "No se pudo guardar");
+  return data as Conversacion;
 }
 
 /** Guarda una sola tarea (desde la web), marcando la hora del cambio. */
