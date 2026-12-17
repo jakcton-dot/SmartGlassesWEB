@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import type { ReactNode } from "react";
 import { Encabezado } from "./encabezado";
 import Logo from "../logo";
@@ -61,7 +62,10 @@ export default function PantallaAjustes({
               key={v.id}
               type="button"
               aria-pressed={ajustes.vozFavorita === v.id}
-              onClick={() => cambiar({ vozFavorita: v.id })}
+              onClick={() => {
+                if (ajustes.vozFavorita !== v.id) posthog.capture("voz_elegida", { voz: v.nombre });
+                cambiar({ vozFavorita: v.id });
+              }}
               className="sim-chip px-2.5 py-1 text-xs"
             >
               {v.nombre}
