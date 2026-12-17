@@ -9,6 +9,7 @@ import Simulador from "./simulador/simulador";
 import BotonCuenta from "./boton-cuenta";
 import Logo from "./logo";
 import Buzon from "./buzon/buzon";
+import AgenteVoz from "./agente-voz";
 import {
   DibujoGafasTexto,
   DibujoIA,
@@ -71,6 +72,7 @@ export default function Home() {
     <div className="fondo-elegante relative flex min-h-screen flex-col overflow-x-clip">
       <Animaciones />
       <PuntosSecciones secciones={secciones} />
+      <AgenteVoz />
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 sm:pl-20 sm:pr-8 xl:pl-24">
         {/* Portada (con el menú de arriba) */}
