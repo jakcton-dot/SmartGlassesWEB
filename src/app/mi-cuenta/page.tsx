@@ -52,6 +52,20 @@ export default function MiCuenta() {
             Probar el simulador mientras tanto
           </Link>
         </div>
+
+        <div className="mt-6 rounded-3xl border border-border bg-card/40 p-8 md:p-10">
+          <p className="mb-3 text-xl font-medium">Mis tareas y gastos</p>
+          <p className="leading-relaxed text-muted">
+            Los mismos de tu app de Android: si cambias algo aquí, también cambia en la app (y al revés).
+            Para conectarla, abre la app, ve a Ajustes → Cuenta y toca «Iniciar sesión con Google».
+          </p>
+          <Link
+            href="/mis-datos"
+            className="mt-8 inline-flex rounded-full bg-accent px-6 py-3 font-medium text-night transition hover:bg-accent-soft"
+          >
+            Ver mis tareas y gastos
+          </Link>
+        </div>
       </section>
 
       <footer className="mt-auto pt-16 text-sm text-muted">Hecho en NEXT</footer>

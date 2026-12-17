@@ -23,3 +23,4 @@ Cada idea pasa por `/coding-agent` y su prompt queda en la carpeta `prompts/`.
 
 
 - Capa 3 · Extra: buzón de ideas guardado en Supabase (tabla `ideas`, cada quien ve solo las suyas).
+- Extra: tareas y gastos sincronizados con la app de Android (página `/mis-datos`, conexión de la app en `/app/conectar`, tablas `tareas`, `gastos` y `app_sesiones`).
