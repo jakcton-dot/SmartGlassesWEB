@@ -342,7 +342,7 @@ export default function Home() {
 
         {/* La visión */}
         <Seccion id="vision">
-          <Titulo etiqueta="La visión">Del celular a unas gafas que piensan solas</Titulo>
+          <Titulo etiqueta="La visión">Del celular a unas gafas para todos</Titulo>
           <LineaVision etapas={producto.vision} />
         </Seccion>
 

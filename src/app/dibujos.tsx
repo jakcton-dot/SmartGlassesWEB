@@ -141,7 +141,7 @@ export function DibujoGafasConectadas() {
   );
 }
 
-// Visión · La meta: gafas que piensan solas.
+// Visión · La meta: gafas para todos.
 export function DibujoGafasSolas() {
   return (
     <Lienzo titulo="Gafas con inteligencia artificial propia">

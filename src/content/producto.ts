@@ -89,8 +89,8 @@ export const producto = {
 
   vision: [
     { etapa: "Hoy", titulo: "La app", texto: "El software funciona en el celular, que hace todo el trabajo." },
-    { etapa: "Después", titulo: "El prototipo", texto: "Unas gafas propias que se conectan al celular y usan este software." },
-    { etapa: "La meta", titulo: "Gafas que piensan solas", texto: "Toda la IA dentro de las gafas, sin depender del celular." },
+    { etapa: "Después", titulo: "Con las Even Realities G2", texto: "Even funciona con estas gafas abiertas para desarrolladores, adaptado a estudiantes." },
+    { etapa: "La meta", titulo: "Gafas para todos", texto: "Una opción de gafas más barata, que llegue a más países." },
   ],
 
   preguntas: [
@@ -102,7 +102,7 @@ export const producto = {
     {
       pregunta: "¿Necesito comprar unas gafas especiales?",
       respuesta:
-        "Hoy no: la app funciona en tu celular. El siguiente paso del proyecto es construir un prototipo de gafas propio.",
+        "Hoy no: la app funciona en tu celular. Está diseñada para las gafas Even Realities G2 y, a futuro, queremos una opción más barata.",
     },
     {
       pregunta: "¿Funciona en iPhone?",

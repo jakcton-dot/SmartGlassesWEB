@@ -32,7 +32,7 @@ Primero para estudiantes de colegio que quieren organizar sus tareas y ser más 
 - Cada persona ve solo lo suyo.
 
 ## Preguntas frecuentes
-- **¿Necesito comprar unas gafas especiales?** Hoy no: la app funciona en tu celular. El siguiente paso del proyecto es construir un prototipo de gafas propio.
+- **¿Necesito comprar unas gafas especiales?** Hoy no: la app funciona en tu celular. Está diseñada para las gafas Even Realities G2 y, a futuro, queremos una opción más barata.
 - **¿Funciona en iPhone?** Por ahora es solo para Android. La versión para iPhone está en los planes.
 - **¿Cuánto cuesta?** Es un proyecto estudiantil en desarrollo; hoy se puede probar gratis en la página.
 - **¿Cómo la pruebo?** En la sección «Pruébala aquí» de la página hay un simulador. Para la app de Android, pregunta al creador del proyecto.
@@ -40,8 +40,8 @@ Primero para estudiantes de colegio que quieren organizar sus tareas y ser más 
 
 ## La visión
 - Hoy: la app funciona en el celular, que hace todo el trabajo.
-- Después: unas gafas propias que se conectan al celular y usan este software.
-- La meta: gafas que piensan solas, con toda la IA dentro, sin depender del celular.
+- Después: Even funciona con las gafas Even Realities G2, abiertas para desarrolladores. SmartGlasses AI es el software, adaptado a estudiantes. Las G2 todavía no llegan a todos los países.
+- La meta: una opción de gafas más barata y accesible, que llegue a más países.
 - También viene: leer y resumir correos y mensajes, guiarte en lugares que no conoces y la versión para iPhone.
 
 ## La marca

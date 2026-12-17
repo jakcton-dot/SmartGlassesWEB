@@ -20,7 +20,7 @@ La app de Android (asistente "Even") ya existe y hace mucho más; la página la 
 3. Qué pasa después: su vista queda guardada y puede dejar una idea en el buzón de ideas.
 
 ## Cómo usa cada herramienta
-- **Landing (GitHub + Vercel):** presenta SmartGlasses AI, el problema que resuelve, lo que ya hace la app de Android y la visión (gafas propias que funcionen solas).
+- **Landing (GitHub + Vercel):** presenta SmartGlasses AI, el problema que resuelve, lo que ya hace la app de Android y la visión (funcionar con las gafas Even Realities G2 y, a futuro, unas gafas más baratas).
 - **Cuentas (WorkOS):** se entra con la cuenta de Google. Cada persona ve solo lo suyo.
 - **Datos (Supabase):** se guardan los ajustes de cada usuario (tema claro u oscuro; vista de gafas: tamaño A-/A/A+, posición arriba/centro/abajo, color verde/cian/blanco/ámbar), su voz favorita y las ideas del buzón.
 - **Métricas (PostHog):** cuántos visitantes usan Android y cuántos Apple, y qué voz de la IA eligen más. Sin datos personales.
