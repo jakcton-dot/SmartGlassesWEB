@@ -423,6 +423,10 @@ body {
   --night: var(--s-on-primary);
 }
 /* La pantalla de Ajustes del simulador, sin su marco de celular. */
+/* En Mi espacio no se muestran los emojis de esa pantalla (allí se usan íconos de la app). */
+.mi-espacio-ajustes .sim-emoji {
+  display: none;
+}
 .mi-espacio-ajustes > div {
   height: auto;
   overflow: visible;

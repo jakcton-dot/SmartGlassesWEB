@@ -7,6 +7,7 @@ import { BarraEncabezado, Encabezado } from "../simulador/encabezado";
 import { GraficoPastel } from "../simulador/pantalla-gastos";
 import { guardarGastoWeb } from "./acciones";
 import { categoriaApp, categoriasApp, fechaCorta, fechaLocal, nuevoId, useHoy } from "./comun";
+import { Icono, IconoEnCirculo } from "./icono";
 
 // Pestaña "Gastos": como ExpensesScreen.kt.
 // Tu mesada se configura en la app y no viaja a la web; aquí "te queda" se calcula
@@ -136,9 +137,10 @@ export default function PestanaGastos({
               type="button"
               aria-pressed={cat === c.nombre}
               onClick={() => setCat(c.nombre)}
-              className="sim-chip px-2 py-1 text-xs"
+              className="sim-chip flex items-center gap-1 px-2 py-1 text-xs"
             >
-              {c.icono} {c.nombre}
+              <Icono nombre={c.icono} tam={14} color={c.color} />
+              {c.nombre}
             </button>
           ))}
           <button type="submit" disabled={!numero(monto)} className="sim-btn ml-auto px-4 py-1.5 text-sm font-semibold disabled:opacity-40">
@@ -205,7 +207,7 @@ function FilaGasto({ g, guardar }: { g: Gasto; guardar: (g: Gasto) => void }) {
             <select value={categoria} onChange={(e) => setCategoria(e.target.value)} aria-label="Categoría" className="sim-input px-2 py-1.5 text-sm">
               {opciones.map((o) => (
                 <option key={o.nombre} value={o.nombre}>
-                  {o.icono} {o.nombre}
+                  {o.nombre}
                 </option>
               ))}
             </select>
@@ -233,13 +235,7 @@ function FilaGasto({ g, guardar }: { g: Gasto; guardar: (g: Gasto) => void }) {
 
   return (
     <li className="sim-card flex items-center gap-3 px-3 py-2">
-      <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base"
-        style={{ background: `color-mix(in srgb, ${c.color} 22%, transparent)` }}
-        aria-hidden
-      >
-        {c.icono}
-      </span>
+      <IconoEnCirculo nombre={c.icono} color={c.color} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm">{g.lugar || c.nombre}</span>
         <span className="sim-muted block truncate text-[11px]">
@@ -252,11 +248,11 @@ function FilaGasto({ g, guardar }: { g: Gasto; guardar: (g: Gasto) => void }) {
         {dinero(g.monto)}
       </span>
       <span className="flex shrink-0">
-        <button type="button" onClick={() => setEditando(true)} aria-label={`Editar «${g.lugar || c.nombre}»`} className="sim-muted rounded-full px-1.5 py-1 text-sm hover:bg-[var(--s-surface-variant)]">
-          ✎
+        <button type="button" onClick={() => setEditando(true)} aria-label={`Editar «${g.lugar || c.nombre}»`} className="sim-muted rounded-full p-1.5 hover:bg-[var(--s-surface-variant)]">
+          <Icono nombre="editar" tam={17} />
         </button>
-        <button type="button" onClick={() => guardar({ ...g, borrada: true })} aria-label={`Borrar «${g.lugar || c.nombre}»`} className="sim-muted rounded-full px-1.5 py-1 text-sm hover:bg-[var(--s-surface-variant)]">
-          ✕
+        <button type="button" onClick={() => guardar({ ...g, borrada: true })} aria-label={`Borrar «${g.lugar || c.nombre}»`} className="sim-muted rounded-full p-1.5 hover:bg-[var(--s-surface-variant)]">
+          <Icono nombre="cerrar" tam={17} />
         </button>
       </span>
     </li>

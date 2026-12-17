@@ -5,6 +5,7 @@ import type { Tarea } from "@/lib/datos";
 import { BarraEncabezado, Encabezado } from "../simulador/encabezado";
 import { guardarTareaWeb } from "./acciones";
 import { fechaCorta, nuevoId, sumarDias, useHoy } from "./comun";
+import { Icono } from "./icono";
 
 // Pestaña "Tareas": como TasksScreen.kt, con la lista agrupada por fecha.
 
@@ -117,7 +118,7 @@ export default function PestanaTareas({
       {hoy === null ? (
         <div className="sim-card h-32 animate-pulse" aria-hidden />
       ) : pendientes.length === 0 ? (
-        <p className="sim-card sim-muted px-4 py-6 text-center text-sm">No tienes tareas pendientes. ¡Bien! 🎉</p>
+        <p className="sim-card sim-muted px-4 py-6 text-center text-sm">No tienes tareas pendientes. ¡Bien!</p>
       ) : (
         GRUPOS.map((g) => {
           const lista = pendientes
@@ -145,9 +146,12 @@ export default function PestanaTareas({
             type="button"
             onClick={() => setVerHechas((v) => !v)}
             aria-expanded={verHechas}
-            className="sim-muted mb-1.5 px-1 text-[11px] font-bold tracking-wide uppercase"
+            className="sim-muted mb-1.5 flex items-center gap-1 px-1 text-[11px] font-bold tracking-wide uppercase"
           >
-            {verHechas ? "▾" : "▸"} Completadas · {hechas.length}
+            <svg viewBox="0 0 24 24" width={14} height={14} fill="currentColor" aria-hidden className={`transition-transform ${verHechas ? "rotate-90" : ""}`}>
+              <path d="M9.29 6.71a.996.996 0 0 0 0 1.41L13.17 12l-3.88 3.88a.996.996 0 1 0 1.41 1.41l4.59-4.59a.996.996 0 0 0 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01z" />
+            </svg>
+            Completadas · {hechas.length}
           </button>
           {verHechas && (
             <ul className="flex flex-col gap-1.5">
@@ -212,27 +216,28 @@ function FilaTarea({ t, hoy, guardar }: { t: Tarea; hoy: string; guardar: (t: Ta
           t.hecha ? "sim-check-on" : "sim-check hover:border-[var(--s-primary)]"
         }`}
       >
-        {t.hecha && "✓"}
+        {t.hecha && <Icono nombre="hecho" tam={13} />}
       </button>
       <div className="min-w-0 flex-1">
         <p className={`text-sm leading-snug break-words ${t.hecha ? "sim-muted line-through" : ""}`}>{t.titulo}</p>
         {t.notas && <p className="sim-muted mt-0.5 line-clamp-2 text-xs whitespace-pre-line">{t.notas}</p>}
         {t.fecha && (
           <span
-            className={`mt-1 inline-block rounded-md px-1.5 py-0.5 text-[11px] ${
+            className={`mt-1 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] ${
               vencida ? "bg-[color-mix(in_srgb,var(--s-error)_18%,transparent)] text-[var(--s-error)]" : "sim-etiqueta"
             }`}
           >
-            📅 {fechaCorta(t.fecha)}
+            <Icono nombre="fecha" tam={12} />
+            {fechaCorta(t.fecha)}
           </span>
         )}
       </div>
       <div className="flex shrink-0 gap-0.5">
-        <button type="button" onClick={() => setEditando(true)} aria-label={`Editar «${t.titulo}»`} className="sim-muted rounded-full px-2 py-1 text-sm hover:bg-[var(--s-surface-variant)]">
-          ✎
+        <button type="button" onClick={() => setEditando(true)} aria-label={`Editar «${t.titulo}»`} className="sim-muted rounded-full p-1.5 hover:bg-[var(--s-surface-variant)]">
+          <Icono nombre="editar" tam={17} />
         </button>
-        <button type="button" onClick={() => guardar({ ...t, borrada: true })} aria-label={`Borrar «${t.titulo}»`} className="sim-muted rounded-full px-2 py-1 text-sm hover:bg-[var(--s-surface-variant)]">
-          ✕
+        <button type="button" onClick={() => guardar({ ...t, borrada: true })} aria-label={`Borrar «${t.titulo}»`} className="sim-muted rounded-full p-1.5 hover:bg-[var(--s-surface-variant)]">
+          <Icono nombre="cerrar" tam={17} />
         </button>
       </div>
     </li>

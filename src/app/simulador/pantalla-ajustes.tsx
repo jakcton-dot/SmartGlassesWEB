@@ -35,7 +35,7 @@ export default function PantallaAjustes({
       {/* ¿Se guardan en tu cuenta? */}
       {nube === "demo" ? (
         <a href="/sign-in" className="sim-card flex items-center gap-2 px-3 py-2.5 text-xs">
-          <span aria-hidden>🔒</span>
+          <span aria-hidden className="sim-emoji">🔒</span>
           <span className="flex-1">
             <span className="block font-semibold">Guarda tus ajustes</span>
             <span className="sim-muted">Entra con tu cuenta y quedan guardados.</span>
@@ -44,7 +44,7 @@ export default function PantallaAjustes({
         </a>
       ) : (
         <p className="sim-card flex items-center gap-2 px-3 py-2 text-xs" role="status">
-          <span aria-hidden>{nube === "error" ? "⚠️" : "☁️"}</span>
+          <span aria-hidden className="sim-emoji">{nube === "error" ? "⚠️" : "☁️"}</span>
           {nube === "guardando"
             ? "Guardando…"
             : nube === "error"
@@ -53,7 +53,7 @@ export default function PantallaAjustes({
         </p>
       )}
 
-      <Tarjeta titulo="🗣 VOZ DE EVEN">
+      <Tarjeta emoji="🗣" titulo="VOZ DE EVEN">
         <p className="text-sm">Tu voz favorita</p>
         <div className="flex flex-wrap gap-1.5">
           {voces.map((v) => (
@@ -73,7 +73,7 @@ export default function PantallaAjustes({
         </p>
       </Tarjeta>
 
-      <Tarjeta titulo="🎨 APARIENCIA">
+      <Tarjeta emoji="🎨" titulo="APARIENCIA">
         <p className="text-sm">Tema</p>
         <div className="flex flex-wrap gap-1.5">
           {temas.map((t) => (
@@ -125,7 +125,7 @@ export default function PantallaAjustes({
         </div>
       </Tarjeta>
 
-      <Tarjeta titulo="👓 TEXTO DE LAS GAFAS">
+      <Tarjeta emoji="👓" titulo="TEXTO DE LAS GAFAS">
         <p className="text-sm">Tamaño del texto</p>
         <Opciones
           opciones={tamGafas}
@@ -146,14 +146,14 @@ export default function PantallaAjustes({
             />
           ))}
         </div>
-        <p className="sim-muted text-[11px]">Míralo en la pestaña 👓 Gafas.</p>
+        <p className="sim-muted sim-emoji text-[11px]">Míralo en la pestaña 👓 Gafas.</p>
       </Tarjeta>
 
-      <Tarjeta titulo="📱 MÁS EN LA APP DE ANDROID">
+      <Tarjeta emoji="📱" titulo="MÁS EN LA APP DE ANDROID">
         <ul className="flex flex-col gap-2.5">
           {soloEnLaApp.map((o) => (
             <li key={o.titulo} className="flex items-start gap-2.5">
-              <span aria-hidden>{o.icono}</span>
+              <span aria-hidden className="sim-emoji">{o.icono}</span>
               <span className="flex-1">
                 <span className="block text-sm">{o.titulo}</span>
                 <span className="sim-muted block text-[11px] leading-snug">{o.texto}</span>
@@ -166,7 +166,7 @@ export default function PantallaAjustes({
         </p>
       </Tarjeta>
 
-      <Tarjeta titulo="ℹ️ ACERCA DE">
+      <Tarjeta emoji="ℹ️" titulo="ACERCA DE">
         <div className="flex items-center gap-3">
           <Logo tam={48} />
           <div className="min-w-0">
@@ -182,10 +182,13 @@ export default function PantallaAjustes({
   );
 }
 
-function Tarjeta({ titulo, children }: { titulo: string; children: ReactNode }) {
+function Tarjeta({ emoji, titulo, children }: { emoji?: string; titulo: string; children: ReactNode }) {
   return (
     <section className="sim-card flex flex-col gap-2.5 p-4">
-      <p className="sim-primary-text text-[11px] font-bold tracking-wide">{titulo}</p>
+      <p className="sim-primary-text text-[11px] font-bold tracking-wide">
+        {emoji && <span className="sim-emoji">{emoji} </span>}
+        {titulo}
+      </p>
       {children}
     </section>
   );

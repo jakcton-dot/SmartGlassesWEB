@@ -12,6 +12,7 @@ import PantallaAjustes from "../simulador/pantalla-ajustes";
 import type { Nube } from "../simulador/simulador";
 import { misDatos, type EstadoApp } from "./acciones";
 import { useHoy } from "./comun";
+import { Icono, IconoEnCirculo } from "./icono";
 import PestanaGastos, { resumenMes } from "./gastos";
 import PestanaTareas from "./tareas";
 
@@ -19,10 +20,10 @@ import PestanaTareas from "./tareas";
 // Los colores salen de tus ajustes guardados (los mismos del simulador).
 
 const pestanas = [
-  { id: "tareas", nombre: "Tareas", icono: "✅" },
-  { id: "gastos", nombre: "Gastos", icono: "💸" },
-  { id: "ajustes", nombre: "Ajustes", icono: "⚙️" },
-  { id: "ideas", nombre: "Ideas", icono: "💡" },
+  { id: "tareas", nombre: "Tareas", icono: "tareas" },
+  { id: "gastos", nombre: "Gastos", icono: "gastos" },
+  { id: "ajustes", nombre: "Ajustes", icono: "ajustes" },
+  { id: "ideas", nombre: "Ideas", icono: "ideas" },
 ] as const;
 type Pestana = (typeof pestanas)[number]["id"];
 
@@ -88,7 +89,7 @@ export default function Espacio({
         setTareas(d.tareas);
         setGastos(d.gastos);
         setApp(d.app);
-        avisar("✓ Al día con la app");
+        avisar("Al día con la app");
       } catch {
         avisar("No se pudo actualizar");
       }
@@ -127,10 +128,14 @@ export default function Espacio({
           <Encabezado antetitulo={fechaHoy} titulo={nombre ? `¡Hola, ${nombre}!` : "¡Hola!"} subtitulo={resumen}>
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <ChipEncabezado onClick={traer} etiqueta="Traer lo último de la app">
-                {trayendo ? "Trayendo…" : "🔄 Traer lo último de la app"}
+                <span className="flex items-center gap-1">
+                  <Icono nombre="sincronizar" tam={13} className={trayendo ? "animate-spin" : ""} />
+                  {trayendo ? "Trayendo…" : "Traer lo último de la app"}
+                </span>
               </ChipEncabezado>
-              <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] text-white">
-                {app.conectado ? "📱 Sincronizado con la app" : "📱 App sin conectar"}
+              <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] text-white">
+                <Icono nombre="celular" tam={13} />
+                {app.conectado ? "Sincronizado con la app" : "App sin conectar"}
               </span>
               {aviso && (
                 <span role="status" className="px-1 text-[11px] font-semibold text-white">
@@ -149,9 +154,10 @@ export default function Espacio({
               type="button"
               onClick={() => setPestana(p.id)}
               aria-current={pestana === p.id ? "page" : undefined}
-              className={`flex-1 rounded-full px-4 py-2 text-sm transition ${pestana === p.id ? "sim-nav-activa font-semibold" : "sim-muted hover:text-[var(--s-on-surface)]"}`}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm transition ${pestana === p.id ? "sim-nav-activa font-semibold" : "sim-muted hover:text-[var(--s-on-surface)]"}`}
             >
-              {p.icono} {p.nombre}
+              <Icono nombre={p.icono} tam={18} />
+              {p.nombre}
             </button>
           ))}
         </nav>
@@ -196,8 +202,8 @@ export default function Espacio({
               aria-current={activa ? "page" : undefined}
               className="flex min-w-0 flex-1 flex-col items-center gap-1"
             >
-              <span className={`flex h-8 w-14 items-center justify-center rounded-full text-base transition ${activa ? "sim-nav-activa" : ""}`} aria-hidden>
-                {p.icono}
+              <span className={`flex h-8 w-14 items-center justify-center rounded-full transition ${activa ? "sim-nav-activa" : "sim-muted"}`} aria-hidden>
+                <Icono nombre={p.icono} tam={22} />
               </span>
               <span className={`text-[11px] ${activa ? "font-semibold" : "sim-muted"}`}>{p.nombre}</span>
             </button>
@@ -212,14 +218,12 @@ export default function Espacio({
 function TarjetaApp({ app }: { app: EstadoApp }) {
   return (
     <section className="sim-card flex items-start gap-3 p-4">
-      <span className="sim-etiqueta flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg" aria-hidden>
-        📱
-      </span>
+      <IconoEnCirculo nombre="celular" color="var(--s-primary)" tam={40} />
       <div className="min-w-0 flex-1">
         <p className="sim-primary-text text-[11px] font-bold tracking-wide">APP CONECTADA</p>
         {app.conectado ? (
           <>
-            <p className="mt-0.5 text-sm font-semibold">Tu celular está conectado ✓</p>
+            <p className="mt-0.5 text-sm font-semibold">Tu celular está conectado</p>
             <p className="sim-muted text-xs" suppressHydrationWarning>
               {app.ultimo ? `Última sincronización: ${hace(app.ultimo)}` : "Todavía no se ha sincronizado"}. Se sincroniza sola cada minuto
               mientras la app está abierta.
