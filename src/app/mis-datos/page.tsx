@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
 import { listarGastos, listarTareas } from "@/lib/datos";
@@ -42,6 +43,8 @@ export default function MisDatos() {
 }
 
 async function Datos() {
+  // Primero se marca que esta parte depende de cada visita (tu sesión y la hora de ahora).
+  await connection();
   const { user } = await withAuth({ ensureSignedIn: true });
   const [tareas, gastos] = await Promise.all([listarTareas(user.id), listarGastos(user.id)]);
   return <Panel tareasIniciales={tareas} gastosIniciales={gastos} />;

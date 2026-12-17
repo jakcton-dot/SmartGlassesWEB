@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
 import Logo from "../../logo";
@@ -33,6 +34,8 @@ export default function ConectarApp() {
 }
 
 async function ConCuenta() {
+  // Primero se marca que esta parte depende de cada visita (tu sesión y la hora de ahora).
+  await connection();
   const { user } = await withAuth({ ensureSignedIn: true });
   return <Conectar email={user.email} />;
 }

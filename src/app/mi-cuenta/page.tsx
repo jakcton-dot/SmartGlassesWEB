@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { signOut, withAuth } from "@workos-inc/authkit-nextjs";
 import { producto } from "@/content/producto";
 import Logo from "../logo";
@@ -75,6 +76,8 @@ export default function MiCuenta() {
 
 // Tus datos de la cuenta (se leen en cada visita, por eso van aparte).
 async function Perfil() {
+  // Primero se marca que esta parte depende de cada visita (tu sesión y la hora de ahora).
+  await connection();
   const { user } = await withAuth({ ensureSignedIn: true });
   const nombre = [user.firstName, user.lastName].filter(Boolean).join(" ");
   const inicial = (user.firstName || user.email).charAt(0).toUpperCase();
