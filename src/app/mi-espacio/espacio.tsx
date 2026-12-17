@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type CSSProperties } from "react";
 import type { Conversacion, Gasto, Tarea } from "@/lib/datos";
+import AgenteVoz from "../agente-voz";
 import Buzon from "../buzon/buzon";
 import Logo from "../logo";
 import { guardarAjustes } from "../simulador/acciones";
@@ -219,6 +220,9 @@ export default function Espacio({
           );
         })}
       </nav>
+
+      {/* Even (ElevenLabs): en celular va encima de la barra de pestañas */}
+      <AgenteVoz className="agente-voz-alto" />
     </div>
   );
 }

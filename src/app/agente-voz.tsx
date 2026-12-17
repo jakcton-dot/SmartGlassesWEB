@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 const agenteId = process.env.NEXT_PUBLIC_ELEVENLABS_AGENT_ID;
 const SCRIPT = "https://unpkg.com/@elevenlabs/convai-widget-embed";
 
-export default function AgenteVoz() {
+export default function AgenteVoz({ className }: { className?: string }) {
   const caja = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,5 +35,5 @@ export default function AgenteVoz() {
     return () => w.remove();
   }, []);
 
-  return <div ref={caja} />;
+  return <div ref={caja} className={className} />;
 }
